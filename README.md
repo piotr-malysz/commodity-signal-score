@@ -44,6 +44,7 @@ default parameters were picked with hindsight. Walk-forward mode removes that bi
 
 ```bash
 commodity-swing --symbol UNG --walk-forward
+commodity-swing --symbol GLD --walk-forward --direction long
 commodity-swing --symbol UNG --walk-forward --train-years 5 --rolling --objective calmar
 ```
 
@@ -89,6 +90,10 @@ Each bar gets a bull score and a bear score from seven conditions:
 
 A position is opened when a score reaches `min_score` (5 by default) and the matching exit rule is
 not already true, so the model never enters a trade it would immediately close.
+
+`direction` limits which side is traded: `both` (default), `long` or `short`. On the command line
+use `--direction long`. It works in walk-forward mode too, and can be part of the grid, for
+example `grid={"direction": ("both", "long")}`.
 
 Exits, in order of priority:
 

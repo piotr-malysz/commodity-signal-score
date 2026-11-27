@@ -20,6 +20,7 @@ from commodity_swing.cli import main
         {"min_size": 2.0, "max_size": 1.0},
         {"cost_per_side": -0.001},
         {"rsi_period": 1},
+        {"direction": "sideways"},
     ],
 )
 def test_invalid_config_is_rejected(overrides: dict[str, float]) -> None:
@@ -35,6 +36,15 @@ def test_cli_runs_on_csv(ohlcv: pd.DataFrame, tmp_path, capsys) -> None:
     assert "UNG backtest" in output
     assert "Profit factor" in output
     assert "Long vs short" in output
+
+
+def test_cli_long_only(ohlcv: pd.DataFrame, tmp_path, capsys) -> None:
+    path = tmp_path / "ung.csv"
+    ohlcv.to_csv(path)
+    assert main(["--csv", str(path), "--direction", "long", "--min-score", "4"]) == 0
+    output = capsys.readouterr().out
+    assert "long only" in output
+    assert " SHORT " not in output.split("Exit reasons")[-1]
 
 
 def test_cli_walk_forward_on_csv(long_ohlcv: pd.DataFrame, tmp_path, capsys) -> None:

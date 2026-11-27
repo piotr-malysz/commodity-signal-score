@@ -141,6 +141,14 @@ def test_by_side_splits_trades(ohlcv: pd.DataFrame) -> None:
     assert combined == pytest.approx(result.total_return)
 
 
+@pytest.mark.parametrize(("direction", "side"), [("long", "LONG"), ("short", "SHORT")])
+def test_single_direction_trades_one_side(ohlcv: pd.DataFrame, direction: str, side: str) -> None:
+    config = StrategyConfig(direction=direction, min_score=4)
+    trades = CommoditySwingModel(ohlcv, "UNG", config).backtest().trades
+    assert not trades.empty
+    assert (trades["side"] == side).all()
+
+
 def test_by_side_without_trades(flat_signals: pd.DataFrame) -> None:
     sides = Backtester().run(flat_signals).by_side()
     assert (sides["trades"] == 0).all()

@@ -5,7 +5,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from .config import StrategyConfig
+from .config import DIRECTIONS, StrategyConfig
 from .data import download_ohlcv, load_csv
 from .model import CommoditySwingModel
 from .report import format_report, format_walk_forward_report
@@ -25,6 +25,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--period", help="yfinance period, e.g. 3y or max (default: 5y, or max with --walk-forward)"
     )
     source.add_argument("--csv", type=Path, help="read OHLCV data from a CSV file instead")
+    parser.add_argument(
+        "--direction",
+        choices=DIRECTIONS,
+        default=defaults.direction,
+        help="which side to trade (default: both)",
+    )
     parser.add_argument("--min-score", type=int, default=defaults.min_score)
     parser.add_argument("--min-hold", type=int, default=defaults.min_hold_days)
     parser.add_argument("--max-hold", type=int, default=defaults.max_hold_days)
@@ -64,6 +70,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         config = StrategyConfig(
+            direction=args.direction,
             min_score=args.min_score,
             min_hold_days=args.min_hold,
             max_hold_days=args.max_hold,
@@ -90,7 +97,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             report = format_walk_forward_report(result, last_n=args.trades)
         else:
             backtest = CommoditySwingModel(data, args.symbol, config).backtest()
-            report = format_report(backtest, last_n=args.trades)
+            report = format_report(backtest, last_n=args.trades, direction=args.direction)
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

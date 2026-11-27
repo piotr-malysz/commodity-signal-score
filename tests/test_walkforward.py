@@ -6,6 +6,7 @@ import pytest
 
 from commodity_swing import (
     InsufficientDataError,
+    StrategyConfig,
     WalkForwardConfig,
     estimate_seasonal_pattern,
     walk_forward,
@@ -109,6 +110,21 @@ def test_folds_frame(wf_result) -> None:
     assert len(frame) == len(wf_result.folds)
     for column in ("min_score", "atr_stop_mult", "strong", "weak", "train_sharpe", "test_return"):
         assert column in frame.columns
+
+
+def test_long_only_walk_forward(long_ohlcv: pd.DataFrame) -> None:
+    base = StrategyConfig(direction="long")
+    result = walk_forward(long_ohlcv, "UNG", base, WF)
+    assert all(fold.config.direction == "long" for fold in result.folds)
+    assert (result.out_of_sample.trades["side"] == "LONG").all()
+    assert (result.baseline.trades["side"] == "LONG").all()
+
+
+def test_direction_can_be_optimized(long_ohlcv: pd.DataFrame) -> None:
+    config = WalkForwardConfig(train_years=3, min_trades=3, grid={"direction": ("both", "long")})
+    result = walk_forward(long_ohlcv, "UNG", config=config)
+    assert {fold.config.direction for fold in result.folds} <= {"both", "long"}
+    assert "direction" in result.folds_frame().columns
 
 
 def test_falls_back_when_no_parameters_have_enough_trades(long_ohlcv: pd.DataFrame) -> None:

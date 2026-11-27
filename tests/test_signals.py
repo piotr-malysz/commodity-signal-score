@@ -39,6 +39,19 @@ def test_lower_min_score_produces_more_setups(ohlcv: pd.DataFrame) -> None:
     assert loose_count >= strict_count
 
 
+def test_direction_filters_entries(ohlcv: pd.DataFrame) -> None:
+    both = compute_signals(ohlcv, StrategyConfig(min_score=4), PATTERN)
+    long_only = compute_signals(ohlcv, StrategyConfig(min_score=4, direction="long"), PATTERN)
+    short_only = compute_signals(ohlcv, StrategyConfig(min_score=4, direction="short"), PATTERN)
+    assert both["long_entry"].any()
+    assert both["short_entry"].any()
+    assert not long_only["short_entry"].any()
+    assert not short_only["long_entry"].any()
+    assert (long_only["long_entry"] >= both["long_entry"]).all()
+    assert (short_only["short_entry"] >= both["short_entry"]).all()
+    pd.testing.assert_series_equal(long_only["bull_score"], both["bull_score"])
+
+
 def test_seasonal_bias_follows_pattern() -> None:
     dates = pd.DatetimeIndex([f"2024-{month:02d}-15" for month in range(1, 13)])
     bias = seasonal_bias(dates, PATTERN).tolist()

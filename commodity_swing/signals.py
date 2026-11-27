@@ -83,8 +83,12 @@ def compute_signals(
     frame["bull_score"] = bull_conditions(frame, config).sum(axis=1)
     frame["bear_score"] = bear_conditions(frame, config).sum(axis=1)
 
+    allow_long = config.direction in ("both", "long")
+    allow_short = config.direction in ("both", "short")
     long_setup = (frame["bull_score"] >= config.min_score) & ~frame["long_exit"] & frame["valid"]
     short_setup = (frame["bear_score"] >= config.min_score) & ~frame["short_exit"] & frame["valid"]
+    long_setup &= allow_long
+    short_setup &= allow_short
     frame["long_entry"] = long_setup & ~short_setup
     frame["short_entry"] = short_setup & ~long_setup
     return frame

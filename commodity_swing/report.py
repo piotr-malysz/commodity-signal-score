@@ -42,7 +42,11 @@ def format_side_table(result: BacktestResult) -> str:
     return _table(view, index=True)
 
 
-def format_report(result: BacktestResult, last_n: int = 10) -> str:
+def _direction_label(direction: str) -> str:
+    return "" if direction == "both" else f", {direction} only"
+
+
+def format_report(result: BacktestResult, last_n: int = 10, direction: str = "both") -> str:
     rows = [
         ("Trades", f"{result.total_trades}"),
         ("Win rate", _pct(result.win_rate, 1)),
@@ -56,7 +60,7 @@ def format_report(result: BacktestResult, last_n: int = 10) -> str:
         ("Time in market", _pct(result.exposure, 1)),
     ]
     width = max(len(label) for label, _ in rows)
-    lines = [f"=== {result.symbol} backtest ({_period(result)}) ==="]
+    lines = [f"=== {result.symbol} backtest ({_period(result)}{_direction_label(direction)}) ==="]
     lines += [f"{label:<{width}}  {value}" for label, value in rows]
 
     if not result.trades.empty:
@@ -112,8 +116,10 @@ def format_walk_forward_report(result: WalkForwardResult, last_n: int = 10) -> s
     folds[score_column] = folds[score_column].map(_num)
     folds["test_return"] = folds["test_return"].map(_pct)
 
+    details = f"{_period(oos)}, {len(result.folds)} folds"
+    details += _direction_label(result.base_config.direction)
     lines = [
-        f"=== {result.symbol} walk-forward ({_period(oos)}, {len(result.folds)} folds) ===",
+        f"=== {result.symbol} walk-forward ({details}) ===",
         "",
         "Parameters and seasonal months are chosen on each training window only.",
         "",

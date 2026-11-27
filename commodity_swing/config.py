@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal, get_args
 
 SCORE_CONDITIONS = 7
+
+Direction = Literal["both", "long", "short"]
+DIRECTIONS: tuple[str, ...] = get_args(Direction)
 
 
 @dataclass(frozen=True)
 class StrategyConfig:
+    direction: Direction = "both"
     min_hold_days: int = 5
     max_hold_days: int = 30
     rsi_period: int = 14
@@ -27,6 +32,8 @@ class StrategyConfig:
     cost_per_side: float = 0.0005
 
     def __post_init__(self) -> None:
+        if self.direction not in DIRECTIONS:
+            raise ValueError(f"direction must be one of {list(DIRECTIONS)}, got {self.direction!r}")
         periods = {
             "rsi_period": self.rsi_period,
             "cci_period": self.cci_period,

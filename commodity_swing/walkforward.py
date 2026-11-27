@@ -21,7 +21,7 @@ ENGINE_ONLY_FIELDS = (
     "atr_target_mult",
     "cost_per_side",
 )
-DEFAULT_GRID: Mapping[str, tuple[float, ...]] = MappingProxyType(
+DEFAULT_GRID: Mapping[str, tuple[object, ...]] = MappingProxyType(
     {
         "min_score": (4, 5, 6),
         "atr_stop_mult": (1.5, 2.0, 3.0),
@@ -53,7 +53,7 @@ class WalkForwardConfig:
     seasonal_months: int = 4
     min_trades: int = 8
     objective: str = "sharpe"
-    grid: Mapping[str, Sequence[float]] = field(default_factory=lambda: dict(DEFAULT_GRID))
+    grid: Mapping[str, Sequence[object]] = field(default_factory=lambda: dict(DEFAULT_GRID))
 
     def __post_init__(self) -> None:
         if self.train_years < 1 or self.test_years < 1:
@@ -93,6 +93,7 @@ class Fold:
 @dataclass(frozen=True)
 class WalkForwardResult:
     symbol: str
+    base_config: StrategyConfig
     objective: str
     parameters: tuple[str, ...]
     folds: list[Fold]
@@ -266,6 +267,7 @@ def walk_forward(
 
     return WalkForwardResult(
         symbol=symbol,
+        base_config=base,
         objective=wf.objective,
         parameters=names,
         folds=folds,
