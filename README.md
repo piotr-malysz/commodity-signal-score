@@ -154,3 +154,16 @@ tests/               pytest suite
 - Short positions ignore borrow fees, and leveraged sizing above 1.0 ignores financing costs.
 - Futures-based ETFs such as UNG and USO lose value over time from roll costs that are already in
   their prices. This favors the short side, so compare long and short trades separately.
+
+## Acknowledgements
+
+This project was inspired by the freeCodeCamp.org course
+[Algorithmic Trading - Machine Learning & Quant Strategies Course with Python](https://www.youtube.com/watch?v=9Y3yaoi9rUQ)
+taught by Lachezar ([course code](https://github.com/Luchkata/Algorithmic_Trading_Machine_Learning)).
+The course works with S&P 500 and NASDAQ stocks and covers an unsupervised-learning strategy, a
+sentiment-based strategy and an intraday strategy that combines a GARCH volatility model with
+technical indicators.
+
+Starting from the ideas in that course, the author rebuilt the approach for commodity ETFs and
+multi-day swing trades, adding seasonal patterns per commodity, the Ichimoku cloud, CCI and OBV
+confirmation, and volatility-adjusted position sizing.
