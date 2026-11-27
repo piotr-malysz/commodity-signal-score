@@ -34,6 +34,43 @@ print(format_report(result))
 result.trades
 result.equity
 result.summary()
+result.by_side()
+```
+
+## Walk-forward analysis
+
+A single backtest over the whole history is optimistic, because the seasonal months and the
+default parameters were picked with hindsight. Walk-forward mode removes that bias:
+
+```bash
+commodity-swing --symbol UNG --walk-forward
+commodity-swing --symbol UNG --walk-forward --train-years 5 --rolling --objective calmar
+```
+
+For every fold it:
+
+1. Takes a training window (anchored from the first bar, or rolling with `--rolling`).
+2. Estimates the strong and weak months from the training window only. A month is strong when
+   its average daily log return ranks in the top `--seasonal-months` and is positive, and weak
+   when it ranks in the bottom group and is negative.
+3. Grid-searches `min_score`, `atr_stop_mult` and `atr_target_mult` on the training window and
+   keeps the best set by `--objective` (`sharpe`, `calmar` or `total_return`). Sets with fewer
+   than `--min-trades` training trades are ignored unless none qualify.
+4. Trades the next `--test-years` with the chosen settings. Indicators are warmed up on earlier
+   data, so the test window starts trading on its first bar.
+
+The test windows are chained into one out-of-sample equity curve and compared with the fixed
+model (default parameters and hard-coded seasonal months) over the same period. Without
+downloading a CSV, walk-forward mode uses the full available history (`--period max`).
+
+```python
+from commodity_swing import WalkForwardConfig, download_ohlcv, walk_forward
+
+config = WalkForwardConfig(train_years=4, test_years=1, grid={"min_score": (4, 5, 6)})
+result = walk_forward(download_ohlcv("UNG", "max"), "UNG", config=config)
+result.folds_frame()
+result.out_of_sample.summary()
+result.baseline.summary()
 ```
 
 ## Strategy
@@ -74,7 +111,9 @@ Exits, in order of priority:
 
 `BacktestResult` exposes trades, a daily mark-to-market equity curve and these metrics: total and
 annualized return, buy-and-hold return over the same window, win rate, average trade, profit
-factor, maximum drawdown, Sharpe ratio and time in market.
+factor, maximum drawdown, Sharpe ratio and time in market. `by_side()` reports trades, win rate,
+average trade, compounded return, profit factor and average holding period separately for long
+and short trades.
 
 ## Development
 
@@ -91,18 +130,22 @@ commodity_swing/
     config.py        strategy parameters with validation
     data.py          download, CSV loading and OHLCV cleaning
     indicators.py    RSI, CCI, OBV, ATR, volatility, Ichimoku
-    seasonality.py   monthly seasonal patterns per symbol
+    seasonality.py   hard-coded and estimated monthly seasonal patterns
     signals.py       entry and exit conditions
     backtest.py      execution engine and result metrics
+    walkforward.py   walk-forward optimization and out-of-sample evaluation
     model.py         high-level model facade
-    report.py        text report
+    report.py        text reports
     cli.py           command-line interface
 tests/               pytest suite
 ```
 
 ## Known limitations
 
-- Seasonal months are hard-coded and were chosen with hindsight, which flatters results.
+- The hard-coded seasonal months were chosen with hindsight, which flatters single backtests.
+  Use walk-forward mode to judge the strategy.
+- Walk-forward folds are independent: a position still open at the end of a test window is
+  closed there.
 - Short positions ignore borrow fees, and leveraged sizing above 1.0 ignores financing costs.
 - Futures-based ETFs such as UNG and USO lose value over time from roll costs that are already in
   their prices. This favors the short side, so compare long and short trades separately.

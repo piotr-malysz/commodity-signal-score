@@ -34,6 +34,18 @@ def test_cli_runs_on_csv(ohlcv: pd.DataFrame, tmp_path, capsys) -> None:
     output = capsys.readouterr().out
     assert "UNG backtest" in output
     assert "Profit factor" in output
+    assert "Long vs short" in output
+
+
+def test_cli_walk_forward_on_csv(long_ohlcv: pd.DataFrame, tmp_path, capsys) -> None:
+    path = tmp_path / "ung.csv"
+    long_ohlcv.to_csv(path)
+    argv = ["--csv", str(path), "--walk-forward", "--train-years", "3", "--min-trades", "3"]
+    assert main(argv) == 0
+    output = capsys.readouterr().out
+    assert "UNG walk-forward" in output
+    assert "Fixed model" in output
+    assert "Walk-forward long vs short" in output
 
 
 def test_cli_reports_errors(tmp_path, capsys) -> None:

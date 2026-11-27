@@ -78,6 +78,32 @@ class Trade:
         }
 
 
+def empty_trades() -> pd.DataFrame:
+    return pd.DataFrame(columns=list(TRADE_COLUMNS))
+
+
+def trade_stats(trades: pd.DataFrame) -> dict[str, float]:
+    pnl = trades["pnl"].astype(float)
+    if pnl.empty:
+        return {
+            "trades": 0,
+            "win_rate": 0.0,
+            "avg_return": 0.0,
+            "compounded_return": 0.0,
+            "profit_factor": float("nan"),
+            "avg_hold_days": float("nan"),
+        }
+    gains, losses = pnl[pnl > 0].sum(), -pnl[pnl < 0].sum()
+    return {
+        "trades": len(pnl),
+        "win_rate": float((pnl > 0).mean()),
+        "avg_return": float(pnl.mean()),
+        "compounded_return": float(np.prod(1 + pnl) - 1),
+        "profit_factor": float(gains / losses) if losses > 0 else float("inf"),
+        "avg_hold_days": float(trades["hold_days"].mean()),
+    }
+
+
 @dataclass(frozen=True)
 class OpenPosition:
     side: Side
@@ -123,19 +149,21 @@ class BacktestResult:
 
     @property
     def win_rate(self) -> float:
-        return float((self.trades["pnl"] > 0).mean()) if self.total_trades else 0.0
+        return trade_stats(self.trades)["win_rate"]
 
     @property
     def avg_return(self) -> float:
-        return float(self.trades["pnl"].mean()) if self.total_trades else 0.0
+        return trade_stats(self.trades)["avg_return"]
 
     @property
     def profit_factor(self) -> float:
-        if not self.total_trades:
-            return float("nan")
-        pnl = self.trades["pnl"]
-        gains, losses = pnl[pnl > 0].sum(), -pnl[pnl < 0].sum()
-        return float(gains / losses) if losses > 0 else float("inf")
+        return trade_stats(self.trades)["profit_factor"]
+
+    def by_side(self) -> pd.DataFrame:
+        rows = {
+            side.name: trade_stats(self.trades[self.trades["side"] == side.name]) for side in Side
+        }
+        return pd.DataFrame.from_dict(rows, orient="index")
 
     def summary(self) -> dict[str, float | int]:
         return {
@@ -303,7 +331,11 @@ class Backtester:
             curve[n - 1] = equity
 
         equity_curve = pd.Series(curve, index=dates, name="equity").dropna()
-        trade_frame = pd.DataFrame([trade.as_row() for trade in trades], columns=TRADE_COLUMNS)
+        trade_frame = (
+            pd.DataFrame([trade.as_row() for trade in trades], columns=list(TRADE_COLUMNS))
+            if trades
+            else empty_trades()
+        )
         return BacktestResult(
             symbol=symbol,
             trades=trade_frame,

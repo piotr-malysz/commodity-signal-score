@@ -132,6 +132,21 @@ def test_costs_lower_returns_without_changing_trades(ohlcv: pd.DataFrame) -> Non
     assert costly.total_return < cheap.total_return
 
 
+def test_by_side_splits_trades(ohlcv: pd.DataFrame) -> None:
+    result = CommoditySwingModel(ohlcv, "UNG").backtest()
+    sides = result.by_side()
+    assert list(sides.index) == ["LONG", "SHORT"]
+    assert sides["trades"].sum() == result.total_trades
+    combined = (1 + sides["compounded_return"]).prod() - 1
+    assert combined == pytest.approx(result.total_return)
+
+
+def test_by_side_without_trades(flat_signals: pd.DataFrame) -> None:
+    sides = Backtester().run(flat_signals).by_side()
+    assert (sides["trades"] == 0).all()
+    assert sides["profit_factor"].isna().all()
+
+
 def test_summary_contains_all_metrics(ohlcv: pd.DataFrame) -> None:
     summary = CommoditySwingModel(ohlcv, "UNG").backtest().summary()
     assert set(summary) == {

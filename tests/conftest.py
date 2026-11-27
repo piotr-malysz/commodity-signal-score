@@ -23,6 +23,11 @@ def ohlcv() -> pd.DataFrame:
     return synthetic_ohlcv()
 
 
+@pytest.fixture(scope="session")
+def long_ohlcv() -> pd.DataFrame:
+    return synthetic_ohlcv(n=1800, seed=1)
+
+
 @pytest.fixture
 def flat_signals() -> pd.DataFrame:
     index = pd.bdate_range("2024-01-01", periods=12)

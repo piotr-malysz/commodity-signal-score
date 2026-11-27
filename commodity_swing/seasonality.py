@@ -37,6 +37,22 @@ def seasonal_pattern_for(symbol: str) -> SeasonalPattern:
     return SEASONAL_PATTERNS.get(symbol.upper(), DEFAULT_PATTERN)
 
 
+def estimate_seasonal_pattern(close: pd.Series, n_months: int = 4) -> SeasonalPattern:
+    if not 1 <= n_months <= 6:
+        raise ValueError("n_months must be between 1 and 6")
+    returns = np.log(close).diff().dropna()
+    by_month = returns.groupby(returns.index.month).mean()
+    if len(by_month) < 12:
+        raise ValueError("estimating seasonality needs data for all 12 calendar months")
+    ranked = by_month.sort_values()
+    weak = ranked.iloc[:n_months]
+    strong = ranked.iloc[-n_months:]
+    return SeasonalPattern(
+        strong_months=frozenset(int(month) for month in strong[strong > 0].index),
+        weak_months=frozenset(int(month) for month in weak[weak < 0].index),
+    )
+
+
 def seasonal_bias(dates: pd.DatetimeIndex, pattern: SeasonalPattern) -> pd.Series:
     months = dates.month
     bias = np.select(
