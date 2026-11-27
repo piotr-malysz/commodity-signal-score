@@ -1,0 +1,108 @@
+# Commodity Swing Model
+
+A research backtester for swing trading commodity ETFs (UNG, USO, GLD, SLV, DBA and others).
+It scores each bar with RSI, CCI, On-Balance Volume, Ichimoku and a monthly seasonality bias,
+and manages positions with ATR-based stops, volatility-targeted sizing and holding-period limits.
+
+> This project is for research and education only. It is not investment advice.
+
+## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+commodity-swing --symbol UNG --period 5y
+```
+
+Run from a CSV file with `Date,Open,High,Low,Close,Volume` columns instead of downloading:
+
+```bash
+commodity-swing --symbol UNG --csv data/ung.csv
+```
+
+Use it from Python:
+
+```python
+from commodity_swing import CommoditySwingModel, StrategyConfig, download_ohlcv, format_report
+
+data = download_ohlcv("UNG", period="5y")
+model = CommoditySwingModel(data, "UNG", StrategyConfig(min_score=5, atr_stop_mult=2.0))
+result = model.backtest()
+
+print(format_report(result))
+result.trades
+result.equity
+result.summary()
+```
+
+## Strategy
+
+Each bar gets a bull score and a bear score from seven conditions:
+
+| Bull condition          | Bear condition           |
+|-------------------------|--------------------------|
+| RSI at or below 35      | RSI at or above 65       |
+| CCI at or below -100    | CCI at or above 100      |
+| Seasonally strong month | Seasonally weak month    |
+| OBV above its 10-day MA | OBV below its 10-day MA  |
+| Tenkan above Kijun      | Tenkan below Kijun       |
+| Close above the cloud   | Close below the cloud    |
+| Close above close[t-26] | Close below close[t-26]  |
+
+A position is opened when a score reaches `min_score` (5 by default) and the matching exit rule is
+not already true, so the model never enters a trade it would immediately close.
+
+Exits, in order of priority:
+
+1. Stop loss at `atr_stop_mult x ATR` and take profit at `atr_target_mult x ATR`, checked
+   intraday on every bar. Gaps through a level fill at the open. If both levels fall inside one
+   bar, the stop is assumed to come first.
+2. Signal exit after `min_hold_days`: close crosses Kijun, leaves the cloud on the wrong side, or
+   the season turns against the position.
+3. Time exit after `max_hold_days`.
+4. Any open position is closed at the last available close.
+
+## Execution model
+
+- Signals are computed on the close of bar `t` and filled at the open of bar `t + 1`.
+- Position size is `target_vol / realized_vol`, clipped to `[min_size, max_size]`.
+- Costs are charged per side as a fraction of notional (`cost_per_side`, 5 bps by default).
+- Indicators need about 78 bars of warm-up because of the displaced Ichimoku cloud.
+
+## Metrics
+
+`BacktestResult` exposes trades, a daily mark-to-market equity curve and these metrics: total and
+annualized return, buy-and-hold return over the same window, win rate, average trade, profit
+factor, maximum drawdown, Sharpe ratio and time in market.
+
+## Development
+
+```bash
+pytest
+ruff check .
+ruff format --check .
+```
+
+## Project layout
+
+```
+commodity_swing/
+    config.py        strategy parameters with validation
+    data.py          download, CSV loading and OHLCV cleaning
+    indicators.py    RSI, CCI, OBV, ATR, volatility, Ichimoku
+    seasonality.py   monthly seasonal patterns per symbol
+    signals.py       entry and exit conditions
+    backtest.py      execution engine and result metrics
+    model.py         high-level model facade
+    report.py        text report
+    cli.py           command-line interface
+tests/               pytest suite
+```
+
+## Known limitations
+
+- Seasonal months are hard-coded and were chosen with hindsight, which flatters results.
+- Short positions ignore borrow fees, and leveraged sizing above 1.0 ignores financing costs.
+- Futures-based ETFs such as UNG and USO lose value over time from roll costs that are already in
+  their prices. This favors the short side, so compare long and short trades separately.
