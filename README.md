@@ -60,6 +60,12 @@ For every fold it:
 4. Trades the next `--test-years` with the chosen settings. Indicators are warmed up on earlier
    data, so the test window starts trading on its first bar.
 
+Each fold also reports `train_dsr`, the deflated Sharpe ratio (Bailey and Lopez de Prado 2014) of the
+chosen set: the probability that its training Sharpe ratio beats the best Sharpe ratio that the same
+number of grid candidates would reach by luck, corrected for sample length, skewness and kurtosis.
+Values above 95% are the usual bar. The seasonal months are estimated on the same training window and are
+not counted as extra trials, so the value is optimistic.
+
 The test windows are chained into one out-of-sample equity curve and compared with the fixed
 model (default parameters and hard-coded seasonal months) over the same period. Without
 downloading a CSV, walk-forward mode uses the full available history (`--period max`).
@@ -139,6 +145,7 @@ commodity_swing/
     signals.py       entry and exit conditions
     backtest.py      execution engine and result metrics
     walkforward.py   walk-forward optimization and out-of-sample evaluation
+    stats.py         deflated Sharpe ratio for the grid search
     model.py         high-level model facade
     report.py        text reports
     cli.py           command-line interface

@@ -114,6 +114,7 @@ def format_walk_forward_report(result: WalkForwardResult, last_n: int = 10) -> s
     folds = result.folds_frame()
     score_column = f"train_{result.objective}"
     folds[score_column] = folds[score_column].map(_num)
+    folds["train_dsr"] = folds["train_dsr"].map(lambda v: _pct(v, 0))
     folds["test_return"] = folds["test_return"].map(_pct)
 
     details = f"{_period(oos)}, {len(result.folds)} folds"
@@ -122,6 +123,9 @@ def format_walk_forward_report(result: WalkForwardResult, last_n: int = 10) -> s
         f"=== {result.symbol} walk-forward ({details}) ===",
         "",
         "Parameters and seasonal months are chosen on each training window only.",
+        f"train_dsr: deflated Sharpe ratio of the chosen set against all {result.n_trials} grid "
+        "candidates,",
+        "  the chance its training Sharpe is not selection luck (> 95% is the usual bar).",
         "",
         _table(folds),
         "",

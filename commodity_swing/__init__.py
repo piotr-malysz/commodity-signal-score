@@ -17,6 +17,7 @@ from .seasonality import (
     seasonal_pattern_for,
 )
 from .signals import compute_signals
+from .stats import deflated_sharpe_ratio, expected_max_sharpe
 from .walkforward import Fold, WalkForwardConfig, WalkForwardResult, walk_forward
 
 __version__ = "0.2.0"
@@ -38,8 +39,10 @@ __all__ = [
     "WalkForwardResult",
     "__version__",
     "compute_signals",
+    "deflated_sharpe_ratio",
     "download_ohlcv",
     "estimate_seasonal_pattern",
+    "expected_max_sharpe",
     "format_report",
     "format_walk_forward_report",
     "load_csv",

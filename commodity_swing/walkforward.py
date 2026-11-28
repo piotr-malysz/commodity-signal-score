@@ -12,6 +12,7 @@ from .config import StrategyConfig
 from .data import prepare_ohlcv
 from .seasonality import SeasonalPattern, estimate_seasonal_pattern, seasonal_pattern_for
 from .signals import compute_signals
+from .stats import deflated_sharpe_ratio, per_period_sharpe
 
 MIN_TEST_BARS = 20
 ENGINE_ONLY_FIELDS = (
@@ -88,6 +89,7 @@ class Fold:
     train_score: float
     train_trades: int
     test: BacktestResult
+    train_dsr: float = float("nan")
 
 
 @dataclass(frozen=True)
@@ -99,6 +101,7 @@ class WalkForwardResult:
     folds: list[Fold]
     out_of_sample: BacktestResult
     baseline: BacktestResult
+    n_trials: int = 0
 
     def folds_frame(self) -> pd.DataFrame:
         rows = []
@@ -113,6 +116,7 @@ class WalkForwardResult:
             row["weak"] = _months(fold.pattern.weak_months)
             row[f"train_{self.objective}"] = fold.train_score
             row["train_trades"] = fold.train_trades
+            row["train_dsr"] = fold.train_dsr
             row["test_trades"] = fold.test.total_trades
             row["test_return"] = fold.test.total_return
             rows.append(row)
@@ -239,6 +243,8 @@ def walk_forward(
             for candidate in candidates
         ]
         chosen, train_result = _select(evaluated, wf)
+        trial_sharpes = [per_period_sharpe(result.equity.pct_change()) for _, result in evaluated]
+        train_dsr = deflated_sharpe_ratio(train_result.equity.pct_change(), trial_sharpes)
 
         test = _run_window(
             frame[frame.index < window.test_end],
@@ -258,6 +264,7 @@ def walk_forward(
                 train_score=OBJECTIVES[wf.objective](train_result),
                 train_trades=train_result.total_trades,
                 test=test,
+                train_dsr=train_dsr,
             )
         )
 
@@ -273,4 +280,5 @@ def walk_forward(
         folds=folds,
         out_of_sample=_chain(symbol, [fold.test for fold in folds], frame["Close"]),
         baseline=baseline,
+        n_trials=len(candidates),
     )

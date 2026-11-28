@@ -152,3 +152,11 @@ def test_needs_enough_history(ohlcv: pd.DataFrame) -> None:
 def test_invalid_walk_forward_config(overrides: dict[str, object]) -> None:
     with pytest.raises(ValueError):
         WalkForwardConfig(**overrides)
+
+
+def test_folds_report_deflated_sharpe(wf_result) -> None:
+    frame = wf_result.folds_frame()
+    assert "train_dsr" in frame.columns
+    values = frame["train_dsr"].dropna()
+    assert ((values >= 0) & (values <= 1)).all()
+    assert wf_result.n_trials == 4
