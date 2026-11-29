@@ -7,8 +7,6 @@ from .config import StrategyConfig
 from .seasonality import SeasonalPattern, seasonal_bias
 
 WARMUP_COLUMNS = (
-    "rsi",
-    "cci",
     "obv_ma_prev",
     "atr",
     "size",
@@ -30,8 +28,6 @@ def bull_conditions(frame: pd.DataFrame, config: StrategyConfig) -> pd.DataFrame
     close = frame["Close"]
     return pd.DataFrame(
         {
-            "rsi_oversold": frame["rsi"] <= config.rsi_oversold,
-            "cci_oversold": frame["cci"] <= config.cci_oversold,
             "seasonal_strong": frame["seasonal"] > 0,
             "obv_rising": frame["obv"] > frame["obv_ma_prev"],
             "tenkan_above_kijun": frame["tenkan"] > frame["kijun"],
@@ -45,8 +41,6 @@ def bear_conditions(frame: pd.DataFrame, config: StrategyConfig) -> pd.DataFrame
     close = frame["Close"]
     return pd.DataFrame(
         {
-            "rsi_overbought": frame["rsi"] >= config.rsi_overbought,
-            "cci_overbought": frame["cci"] >= config.cci_overbought,
             "seasonal_weak": frame["seasonal"] < 0,
             "obv_falling": frame["obv"] < frame["obv_ma_prev"],
             "tenkan_below_kijun": frame["tenkan"] < frame["kijun"],
@@ -62,8 +56,6 @@ def compute_signals(
     close, high, low = data["Close"], data["High"], data["Low"]
 
     frame = data.copy()
-    frame["rsi"] = ind.rsi(close, config.rsi_period)
-    frame["cci"] = ind.cci(high, low, close, config.cci_period)
     frame["obv"] = ind.obv(close, data["Volume"])
     frame["obv_ma_prev"] = frame["obv"].rolling(config.obv_ma_period).mean().shift(1)
     frame["atr"] = ind.atr(high, low, close, config.atr_period)

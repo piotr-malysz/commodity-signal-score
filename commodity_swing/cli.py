@@ -5,6 +5,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from .benchmark import format_benchmark, random_entry_benchmark
 from .config import DIRECTIONS, StrategyConfig
 from .data import download_ohlcv, load_csv
 from .model import CommoditySwingModel
@@ -40,6 +41,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--cost", type=float, default=defaults.cost_per_side, help="cost per side, 0.0005 = 5 bps"
     )
     parser.add_argument("--trades", type=int, default=10, help="number of recent trades to show")
+    parser.add_argument(
+        "--benchmark",
+        type=int,
+        default=0,
+        metavar="N",
+        help="compare the entries with N random-entry backtests (same exits, stops and costs)",
+    )
 
     wf = parser.add_argument_group(
         "walk-forward", "re-optimize min-score, stop-atr and target-atr on each training window"
@@ -96,8 +104,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = walk_forward(data, args.symbol, config, wf_config)
             report = format_walk_forward_report(result, last_n=args.trades)
         else:
-            backtest = CommoditySwingModel(data, args.symbol, config).backtest()
+            model = CommoditySwingModel(data, args.symbol, config)
+            backtest = model.backtest()
             report = format_report(backtest, last_n=args.trades, direction=args.direction)
+            if args.benchmark:
+                bench = random_entry_benchmark(
+                    model.signals, config, model.symbol, draws=args.benchmark
+                )
+                report += "\n\n" + format_benchmark(bench)
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

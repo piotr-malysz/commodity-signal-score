@@ -1,7 +1,7 @@
 # Commodity Swing Model
 
 A research backtester for swing trading commodity ETFs (UNG, USO, GLD, SLV, DBA and others).
-It scores each bar with RSI, CCI, On-Balance Volume, Ichimoku and a monthly seasonality bias,
+It scores each bar with On-Balance Volume, Ichimoku and a monthly seasonality bias,
 and manages positions with ATR-based stops, volatility-targeted sizing and holding-period limits.
 
 > This project is for research and education only. It is not investment advice.
@@ -67,7 +67,7 @@ downloading a CSV, walk-forward mode uses the full available history (`--period 
 ```python
 from commodity_swing import WalkForwardConfig, download_ohlcv, walk_forward
 
-config = WalkForwardConfig(train_years=4, test_years=1, grid={"min_score": (4, 5, 6)})
+config = WalkForwardConfig(train_years=4, test_years=1, grid={"min_score": (3, 4, 5)})
 result = walk_forward(download_ohlcv("UNG", "max"), "UNG", config=config)
 result.folds_frame()
 result.out_of_sample.summary()
@@ -76,20 +76,35 @@ result.baseline.summary()
 
 ## Strategy
 
-Each bar gets a bull score and a bear score from seven conditions:
+Each bar gets a bull score and a bear score from five conditions:
 
 | Bull condition          | Bear condition           |
 |-------------------------|--------------------------|
-| RSI at or below 35      | RSI at or above 65       |
-| CCI at or below -100    | CCI at or above 100      |
 | Seasonally strong month | Seasonally weak month    |
 | OBV above its 10-day MA | OBV below its 10-day MA  |
 | Tenkan above Kijun      | Tenkan below Kijun       |
 | Close above the cloud   | Close below the cloud    |
 | Close above close[t-26] | Close below close[t-26]  |
 
-A position is opened when a score reaches `min_score` (5 by default) and the matching exit rule is
-not already true, so the model never enters a trade it would immediately close.
+A position is opened when a score reaches `min_score` (5 by default, so all five conditions) and the matching
+exit rule is not already true, so the model never enters a trade it would immediately close.
+
+Earlier versions also scored RSI at or below 35 (above 65 for shorts) and CCI at or below -100 (above 100).
+These oversold and overbought readings almost never occur while price is above the cloud with Tenkan above
+Kijun: in a 6,000-session simulation RSI took part in none of the entries and CCI in about 1%, so the seven-point
+score was in practice the five trend and seasonal conditions. They were removed; `indicators.rsi` and
+`indicators.cci` remain available.
+
+### Random-entry benchmark
+
+`--benchmark N` (or `random_entry_benchmark` in Python) reruns the backtest N times with the entries moved to
+random valid bars, keeping the number of long and short entry signals, the exits, stops, targets, holding
+limits, sizing and costs. The share of random runs that match or beat the strategy is a one-sided p-value for
+the entry timing; a strategy whose edge comes from the exit and risk rules alone will not beat it.
+
+```bash
+commodity-swing --symbol UNG --period max --benchmark 500
+```
 
 `direction` limits which side is traded: `both` (default), `long` or `short`. On the command line
 use `--direction long`. It works in walk-forward mode too, and can be part of the grid, for
@@ -138,6 +153,7 @@ commodity_swing/
     seasonality.py   hard-coded and estimated monthly seasonal patterns
     signals.py       entry and exit conditions
     backtest.py      execution engine and result metrics
+    benchmark.py     random-entry benchmark for the entry signals
     walkforward.py   walk-forward optimization and out-of-sample evaluation
     model.py         high-level model facade
     report.py        text reports
@@ -165,5 +181,5 @@ sentiment-based strategy and an intraday strategy that combines a GARCH volatili
 technical indicators.
 
 Starting from the ideas in that course, the author rebuilt the approach for commodity ETFs and
-multi-day swing trades, adding seasonal patterns per commodity, the Ichimoku cloud, CCI and OBV
+multi-day swing trades, adding seasonal patterns per commodity, the Ichimoku cloud, OBV
 confirmation, and volatility-adjusted position sizing.

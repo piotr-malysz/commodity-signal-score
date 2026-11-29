@@ -23,7 +23,7 @@ ENGINE_ONLY_FIELDS = (
 )
 DEFAULT_GRID: Mapping[str, tuple[object, ...]] = MappingProxyType(
     {
-        "min_score": (4, 5, 6),
+        "min_score": (3, 4, 5),
         "atr_stop_mult": (1.5, 2.0, 3.0),
         "atr_target_mult": (2.0, 3.0, 4.0),
     }

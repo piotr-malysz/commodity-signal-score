@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal, get_args
 
-SCORE_CONDITIONS = 7
+SCORE_CONDITIONS = 5
 
 Direction = Literal["both", "long", "short"]
 DIRECTIONS: tuple[str, ...] = get_args(Direction)
@@ -14,15 +14,9 @@ class StrategyConfig:
     direction: Direction = "both"
     min_hold_days: int = 5
     max_hold_days: int = 30
-    rsi_period: int = 14
-    cci_period: int = 20
     atr_period: int = 14
     vol_period: int = 20
     obv_ma_period: int = 10
-    rsi_oversold: float = 35.0
-    rsi_overbought: float = 65.0
-    cci_oversold: float = -100.0
-    cci_overbought: float = 100.0
     min_score: int = 5
     atr_stop_mult: float = 2.0
     atr_target_mult: float = 3.0
@@ -35,8 +29,6 @@ class StrategyConfig:
         if self.direction not in DIRECTIONS:
             raise ValueError(f"direction must be one of {list(DIRECTIONS)}, got {self.direction!r}")
         periods = {
-            "rsi_period": self.rsi_period,
-            "cci_period": self.cci_period,
             "atr_period": self.atr_period,
             "vol_period": self.vol_period,
             "obv_ma_period": self.obv_ma_period,
@@ -50,10 +42,6 @@ class StrategyConfig:
             raise ValueError("min_hold_days must not exceed max_hold_days")
         if not 1 <= self.min_score <= SCORE_CONDITIONS:
             raise ValueError(f"min_score must be between 1 and {SCORE_CONDITIONS}")
-        if self.rsi_oversold >= self.rsi_overbought:
-            raise ValueError("rsi_oversold must be below rsi_overbought")
-        if self.cci_oversold >= self.cci_overbought:
-            raise ValueError("cci_oversold must be below cci_overbought")
         if self.atr_stop_mult <= 0 or self.atr_target_mult <= 0:
             raise ValueError("ATR multipliers must be positive")
         if self.target_vol <= 0:

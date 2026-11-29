@@ -32,7 +32,7 @@ def test_no_entries_before_warmup(ohlcv: pd.DataFrame) -> None:
 
 
 def test_lower_min_score_produces_more_setups(ohlcv: pd.DataFrame) -> None:
-    strict = compute_signals(ohlcv, StrategyConfig(min_score=6), PATTERN)
+    strict = compute_signals(ohlcv, StrategyConfig(min_score=5), PATTERN)
     loose = compute_signals(ohlcv, StrategyConfig(min_score=4), PATTERN)
     strict_count = (strict["long_entry"] | strict["short_entry"]).sum()
     loose_count = (loose["long_entry"] | loose["short_entry"]).sum()

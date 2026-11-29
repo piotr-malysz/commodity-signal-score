@@ -6,6 +6,7 @@ from .backtest import (
     Side,
     Trade,
 )
+from .benchmark import BenchmarkResult, random_entry_benchmark
 from .config import StrategyConfig
 from .data import DataError, download_ohlcv, load_csv, prepare_ohlcv
 from .model import CommoditySwingModel
@@ -25,6 +26,7 @@ __all__ = [
     "SEASONAL_PATTERNS",
     "BacktestResult",
     "Backtester",
+    "BenchmarkResult",
     "CommoditySwingModel",
     "DataError",
     "ExitReason",
@@ -44,6 +46,7 @@ __all__ = [
     "format_walk_forward_report",
     "load_csv",
     "prepare_ohlcv",
+    "random_entry_benchmark",
     "seasonal_pattern_for",
     "walk_forward",
 ]
