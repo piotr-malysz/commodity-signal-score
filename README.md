@@ -120,6 +120,37 @@ Exits, in order of priority:
 3. Time exit after `max_hold_days`.
 4. Any open position is closed at the last available close.
 
+### Data-snooping check
+
+The walk-forward mode picks the best of 27 parameter sets on each training window, and the best of many noisy
+backtests looks good by chance. `--spa N` asks whether the best rule of the grid beats a benchmark once the whole
+search is accounted for, with White's (2000) Reality Check and Hansen's (2005) test for Superior Predictive Ability.
+Both resample the daily returns of all 27 rules jointly with the stationary bootstrap (Politis and Romano 1994,
+mean block 10 days). Sullivan, Timmermann and White (1999) and Park and Irwin (2005) apply the same tests to
+technical trading rules, and Park and Irwin (2007) find that most earlier evidence of profitable technical rules
+does not survive such checks.
+
+```bash
+commodity-swing --symbol GLD --period max --spa 1000
+```
+
+Full history of each ETF to December 2026, both directions, default costs:
+
+| ETF | best rule vs cash: Sharpe | Reality Check p | SPA p | best rule vs buy-and-hold: Sharpe of excess | Reality Check p | SPA p |
+|---|---:|---:|---:|---:|---:|---:|
+| GLD | 0.52 | 0.089 | 0.037 | -0.25 | 0.967 | 1.000 |
+| SLV | 0.33 | 0.300 | 0.227 | -0.23 | 0.925 | 1.000 |
+| USO | 0.27 | 0.302 | 0.382 | 0.10 | 0.430 | 0.434 |
+| DBA | 0.12 | 0.737 | 0.681 | -0.09 | 0.840 | 1.000 |
+| UNG | -0.15 | 0.944 | 1.000 | 0.36 | 0.090 | 0.083 |
+
+- **No rule beats holding the ETF.** The only rule that beats cash after the search is in gold, and it does so by
+  being long a rising market: against buy-and-hold its excess Sharpe ratio is negative.
+- **UNG is the exception that proves the roll cost.** Holding UNG lost money through contango, so a rule that is
+  often short beats it (excess Sharpe 0.36), but not significantly once the search is counted (SPA p = 0.08).
+- The p-value of the best rule taken alone is always smaller than the corrected ones; for GLD against cash it is
+  0.008 against 0.037-0.089. That gap is the data-snooping bias.
+
 ## Execution model
 
 - Signals are computed on the close of bar `t` and filled at the open of bar `t + 1`.
@@ -154,6 +185,7 @@ commodity_swing/
     signals.py       entry and exit conditions
     backtest.py      execution engine and result metrics
     benchmark.py     random-entry benchmark for the entry signals
+    spa.py           data-snooping check: Reality Check and SPA over the parameter grid
     walkforward.py   walk-forward optimization and out-of-sample evaluation
     model.py         high-level model facade
     report.py        text reports
@@ -163,6 +195,7 @@ tests/               pytest suite
 
 ## Known limitations
 
+- Across five ETFs no rule of the grid beats buy-and-hold after the data-snooping correction (see above).
 - The hard-coded seasonal months were chosen with hindsight, which flatters single backtests.
   Use walk-forward mode to judge the strategy.
 - Walk-forward folds are independent: a position still open at the end of a test window is
@@ -170,6 +203,20 @@ tests/               pytest suite
 - Short positions ignore borrow fees, and leveraged sizing above 1.0 ignores financing costs.
 - Futures-based ETFs such as UNG and USO lose value over time from roll costs that are already in
   their prices. This favors the short side, so compare long and short trades separately.
+
+## References
+
+- Hansen P. R. (2005), A test for superior predictive ability, Journal of Business and Economic Statistics 23(4),
+  365-380.
+- Park C.-H., Irwin S. H. (2005), A reality check on technical trading rule profits in US futures markets, NCR-134
+  Conference on Applied Commodity Price Analysis, Forecasting, and Market Risk Management.
+- Park C.-H., Irwin S. H. (2007), What do we know about the profitability of technical analysis?, Journal of
+  Economic Surveys 21(4), 786-826.
+- Politis D. N., Romano J. P. (1994), The stationary bootstrap, Journal of the American Statistical Association
+  89(428), 1303-1313.
+- Sullivan R., Timmermann A., White H. (1999), Data-snooping, technical trading rule performance, and the bootstrap,
+  Journal of Finance 54(5), 1647-1691.
+- White H. (2000), A reality check for data snooping, Econometrica 68(5), 1097-1126.
 
 ## Acknowledgements
 
