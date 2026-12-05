@@ -18,6 +18,7 @@ from .seasonality import (
     seasonal_pattern_for,
 )
 from .signals import compute_signals
+from .spa import SPAResult, grid_returns, spa_test
 from .walkforward import Fold, WalkForwardConfig, WalkForwardResult, walk_forward
 
 __version__ = "0.2.0"
@@ -32,6 +33,7 @@ __all__ = [
     "ExitReason",
     "Fold",
     "InsufficientDataError",
+    "SPAResult",
     "SeasonalPattern",
     "Side",
     "StrategyConfig",
@@ -44,9 +46,11 @@ __all__ = [
     "estimate_seasonal_pattern",
     "format_report",
     "format_walk_forward_report",
+    "grid_returns",
     "load_csv",
     "prepare_ohlcv",
     "random_entry_benchmark",
     "seasonal_pattern_for",
+    "spa_test",
     "walk_forward",
 ]

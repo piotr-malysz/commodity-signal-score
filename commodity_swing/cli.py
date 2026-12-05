@@ -10,6 +10,7 @@ from .config import DIRECTIONS, StrategyConfig
 from .data import download_ohlcv, load_csv
 from .model import CommoditySwingModel
 from .report import format_report, format_walk_forward_report
+from .spa import buy_hold_returns, format_spa, grid_returns, spa_test
 from .walkforward import OBJECTIVES, WalkForwardConfig, walk_forward
 
 
@@ -47,6 +48,14 @@ def build_parser() -> argparse.ArgumentParser:
         default=0,
         metavar="N",
         help="compare the entries with N random-entry backtests (same exits, stops and costs)",
+    )
+
+    parser.add_argument(
+        "--spa",
+        type=int,
+        default=0,
+        metavar="N",
+        help="data-snooping check of the grid: Reality Check and SPA with N bootstrap draws",
     )
 
     wf = parser.add_argument_group(
@@ -107,6 +116,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             model = CommoditySwingModel(data, args.symbol, config)
             backtest = model.backtest()
             report = format_report(backtest, last_n=args.trades, direction=args.direction)
+            if args.spa:
+                rets = grid_returns(data, args.symbol, config)
+                hold = buy_hold_returns(data, rets.index)
+                report += "\n\n" + format_spa(spa_test(rets, draws=args.spa))
+                hold_test = spa_test(rets, draws=args.spa, benchmark=hold)
+                report += "\n\n" + format_spa(hold_test, against="buy-and-hold")
             if args.benchmark:
                 bench = random_entry_benchmark(
                     model.signals, config, model.symbol, draws=args.benchmark
