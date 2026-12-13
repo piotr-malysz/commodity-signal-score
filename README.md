@@ -23,6 +23,10 @@ UNG lost money through contango, so a rule that is often short beats holding it,
 search is counted. For GLD against cash the best rule alone has p = 0.008, against 0.037-0.089 after the
 correction: that gap is the data-snooping bias.
 
+![Best rule of the grid against holding the ETF](results/best_rule_vs_hold.png)
+
+*Growth of 1 under the best of the 27 rules and under holding each ETF, daily data to 11 December 2026 (`scripts/best_rule_chart.py`). In USO and UNG the rule ends above holding, but not significantly once the search over 27 rules is counted.*
+
 ## How it was done
 
 - **Signals:** a bull and a bear score from five conditions (seasonal month, OBV against its 10-day average, Tenkan
@@ -34,18 +38,8 @@ correction: that gap is the data-snooping bias.
 
 ## More
 
-- [DETAILS.md](DETAILS.md): the strategy and exits, walk-forward options, the Python API, metrics, project layout,
-  known limitations, references and acknowledgements
-
-## Quick start
-
-```bash
-pip install -e ".[dev]"
-commodity-swing --symbol UNG --period 5y                 # single backtest
-commodity-swing --symbol UNG --walk-forward              # out of sample
-commodity-swing --symbol GLD --period max --spa 1000     # data-snooping check
-pytest && ruff check .
-```
+- [DETAILS.md](DETAILS.md): how to install and run it, the strategy and exits, walk-forward options, the Python API,
+  metrics, project layout, known limitations, references and acknowledgements
 
 ## Data and licence
 
