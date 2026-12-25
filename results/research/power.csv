@@ -1,0 +1,7 @@
+hypothesis,what,t_here,"holdout, as large","holdout, half as large","later, as large","later, half as large"
+H1,the calendar earns after costs,2.09839,0.716861,0.296098,0.262121,0.126969
+H2,"the score of trend, season and carry beats the trend alone",1.47288,0.465039,0.193163,0.1743,0.0983379
+H3,adding up beats waiting until three or four signals agree (main test),2.85328,0.914907,0.445664,0.391973,0.168649
+H4,the strength of a signal says more than its vote,2.86284,0.91647,0.447662,0.393739,0.169228
+H6,the score beats the rule with the best past,2.06162,0.70356,0.289415,0.2564,0.12514
+H7,"a stop at 2 ATR, filled at its price, helps",1.77086,0.589895,0.239228,0.213551,0.111326
