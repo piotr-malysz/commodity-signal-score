@@ -34,8 +34,9 @@ December 2026.*
   two half years, July to December of 2008 and of 2014. Its Sharpe ratio was -0.06 in the 1980s and 0.01 from 1991 to
   2001.
 - **What one more vote is worth.** As the four signals went from all short to all long, the next month of a market
-  brought -22, -7, +4, +28 and +68 basis points over all years. Every vote counts, not only the last one, and that is
-  why adding up works. From 2020 almost only the last one paid. This was asked after the scoring.
+  brought -22, -7, +4, +28 and +68 basis points over all years, at 10% volatility a year. Every vote counts, not only
+  the last one, and that is why adding up works. From 2020 almost only the last one paid. This was asked after the
+  scoring.
 - **The best rule of the past is no guide.** The score of trend, season and carry was the best of 43 rules in the
   research years, with 1.09. In the holdout it came 16th, from 2020 38th.
 - **A stop lives on its fill.** At 2 ATR it added 0.28 to the Sharpe ratio when filled at the stop, 0.11 when filled a
