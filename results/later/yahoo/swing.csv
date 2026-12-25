@@ -1,0 +1,7 @@
+model,from,estimate,lo90,hi90,p,before_costs,formula
+rule picked every January by its past,2020-01,0.795872,0.0612181,1.41746,0.0358,,
+"all five conditions, stop 2 ATR, target 3 ATR",2020-01,0.889668,0.149201,1.49601,0.0266,,
+"no stops, renewed daily: at least 5 of 5",2020-01,0.603766,-0.184926,1.21248,0.0942,0.796422,0.559017
+"no stops, renewed daily: at least 4 of 5",2020-01,0.320515,-0.371283,1.01272,0.2094,0.599954,0.912871
+"no stops, renewed daily: at least 3 of 5",2020-01,0.364808,-0.36515,1.04334,0.1918,0.641026,0.838525
+"no stops, renewed daily: votes added up",2020-01,0.38251,-0.375404,1.07518,0.1856,0.67333,

@@ -1,0 +1,28 @@
+market,name,sector,from,months,vol_pct
+CL,WTI crude oil,energy,2020-01,51,35.3757
+BZ,Brent crude oil,energy,2020-01,51,45.588
+HO,heating oil,energy,2020-01,51,38.6198
+RB,gasoline,energy,2020-01,51,43.3569
+GO,gasoil,energy,2020-01,51,40.7265
+NG,natural gas,energy,2020-01,50,56.4929
+GC,gold,metals,2020-01,50,15.9191
+SI,silver,metals,2020-01,49,32.7864
+HG,copper,metals,2020-01,51,23.5673
+PL,platinum,metals,2020-01,51,32.629
+PA,palladium,metals,2020-01,51,45.4966
+ZC,corn,grains,2020-02,47,23.635
+ZW,Chicago wheat,grains,2020-01,51,27.9522
+KE,Kansas wheat,grains,2020-01,46,31.9486
+ZS,soybeans,grains,2020-01,51,18.3215
+ZM,soybean meal,grains,2020-01,51,23.3707
+ZL,soybean oil,grains,2020-01,51,29.6525
+ZO,oats,grains,2020-01,45,32.3908
+ZR,rough rice,grains,2020-01,51,17.7586
+SB,sugar,softs,2020-01,51,24.6288
+CC,cocoa,softs,2020-01,51,25.0822
+CT,cotton,softs,2020-01,49,27.875
+OJ,orange juice,softs,2020-01,51,32.9129
+LE,live cattle,livestock,2020-01,51,16.4661
+GF,feeder cattle,livestock,2020-01,51,17.5574
+HE,lean hogs,livestock,2020-01,51,30.4854
+DC,milk,livestock,2020-01,51,25.6036
