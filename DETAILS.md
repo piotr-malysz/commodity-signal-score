@@ -131,7 +131,7 @@ ATR, out after 30 sessions at the latest. Its strong months are now learned from
 chosen by hand. The best of its 27 settings is picked every January by its past.
 
 **A second program,** written separately from the raw files on, gives the same months for ten of the books in all three
-samples, to six digits.
+samples, to within a millionth of the capital.
 
 ## Results
 
@@ -171,7 +171,7 @@ independent tests at 5% chance alone brings a pass in more than one case out of 
 
 ![Results of four books](figures/results.png)
 
-- **Trend, carry and chart earned in every sample,** the season did not. The volume lost on both.
+- **Trend, carry and chart earned in every sample,** the season did not. Volume, which only Yahoo has, lost in both.
 - **The season is independent, and that is not enough.** Its results had a correlation of -0.02, -0.11 and -0.26 with
   those of the trend. A signal that earns nothing dilutes the others however little it has to do with them: in the
   holdout the score with the season had 0.76, the trend alone 0.93.
