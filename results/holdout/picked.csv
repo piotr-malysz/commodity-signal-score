@@ -1,0 +1,188 @@
+month,rule,result
+1986-01,score: trend + season + chart,-0.000156024
+1986-02,score: trend + season + chart,0.0214914
+1986-03,score: trend + season + chart,0.0028635
+1986-04,score: trend + season + chart,-0.0111298
+1986-05,score: trend + season + chart,0.0128989
+1986-06,score: trend + season + chart,0.0157408
+1986-07,score: trend + season + chart,0.00250922
+1986-08,score: trend + season + chart,0.0620114
+1986-09,score: trend + season + chart,-0.00215423
+1986-10,score: trend + season + chart,-0.0017414
+1986-11,score: trend + season + chart,0.00827583
+1986-12,score: trend + season + chart,0.038478
+1987-01,score: trend + season + chart,-0.0146342
+1987-02,score: trend + season + chart,-0.00206206
+1987-03,score: trend + season + chart,-0.0366653
+1987-04,score: trend + season + chart,0.0604386
+1987-05,score: trend + season + chart,0.0103033
+1987-06,score: trend + season + chart,-0.00920318
+1987-07,score: trend + season + chart,-0.00138592
+1987-08,score: trend + season + chart,-0.0218431
+1987-09,score: trend + season + chart,0.0199975
+1987-10,score: trend + season + chart,-0.000131508
+1987-11,score: trend + season + chart,0.0593473
+1987-12,score: trend + season + chart,0.00817631
+1988-01,all but one: trend + carry + chart,0.0266306
+1988-02,all but one: trend + carry + chart,0.0269792
+1988-03,all but one: trend + carry + chart,-0.0238185
+1988-04,all but one: trend + carry + chart,0.00373152
+1988-05,all but one: trend + carry + chart,0.0234759
+1988-06,all but one: trend + carry + chart,0.143979
+1988-07,all but one: trend + carry + chart,-0.0348455
+1988-08,all but one: trend + carry + chart,0.0407846
+1988-09,all but one: trend + carry + chart,0.0274056
+1988-10,all but one: trend + carry + chart,-0.0224248
+1988-11,all but one: trend + carry + chart,0.0135483
+1988-12,all but one: trend + carry + chart,-0.0277432
+1989-01,all but one: trend + carry + chart,0.0412472
+1989-02,all but one: trend + carry + chart,-0.0178481
+1989-03,all but one: trend + carry + chart,0.0431418
+1989-04,all but one: trend + carry + chart,-0.00528168
+1989-05,all but one: trend + carry + chart,0.026976
+1989-06,all but one: trend + carry + chart,-0.0210576
+1989-07,all but one: trend + carry + chart,0.010051
+1989-08,all but one: trend + carry + chart,-0.00821421
+1989-09,all but one: trend + carry + chart,-5.57264e-06
+1989-10,all but one: trend + carry + chart,0.0100218
+1989-11,all but one: trend + carry + chart,-0.0418106
+1989-12,all but one: trend + carry + chart,-0.022683
+1990-01,all agree: trend + season + carry + chart,0.00822123
+1990-02,all agree: trend + season + carry + chart,0.00875193
+1990-03,all agree: trend + season + carry + chart,0.046093
+1990-04,all agree: trend + season + carry + chart,0.0459813
+1990-05,all agree: trend + season + carry + chart,0.00887199
+1990-06,all agree: trend + season + carry + chart,0.0354407
+1990-07,all agree: trend + season + carry + chart,0.0859193
+1990-08,all agree: trend + season + carry + chart,-0.0222617
+1990-09,all agree: trend + season + carry + chart,-0.000515124
+1990-10,all agree: trend + season + carry + chart,-0.00109969
+1990-11,all agree: trend + season + carry + chart,0.0317851
+1990-12,all agree: trend + season + carry + chart,0.0225379
+1991-01,all agree: trend + season + carry + chart,0.0166975
+1991-02,all agree: trend + season + carry + chart,0.0430659
+1991-03,all agree: trend + season + carry + chart,-0.0157437
+1991-04,all agree: trend + season + carry + chart,0.0142529
+1991-05,all agree: trend + season + carry + chart,-0.0191479
+1991-06,all agree: trend + season + carry + chart,0.0302902
+1991-07,all agree: trend + season + carry + chart,-0.06314
+1991-08,all agree: trend + season + carry + chart,0.0158568
+1991-09,all agree: trend + season + carry + chart,-0.00697866
+1991-10,all agree: trend + season + carry + chart,0.0135798
+1991-11,all agree: trend + season + carry + chart,0.0105532
+1991-12,all agree: trend + season + carry + chart,0.0189998
+1992-01,votes: trend + carry + chart,-0.0316219
+1992-02,votes: trend + carry + chart,0.00277977
+1992-03,votes: trend + carry + chart,-0.0153817
+1992-04,votes: trend + carry + chart,0.00938085
+1992-05,votes: trend + carry + chart,0.00290815
+1992-06,votes: trend + carry + chart,-0.0253765
+1992-07,votes: trend + carry + chart,-0.00592397
+1992-08,votes: trend + carry + chart,0.00506465
+1992-09,votes: trend + carry + chart,-0.0202233
+1992-10,votes: trend + carry + chart,0.0210994
+1992-11,votes: trend + carry + chart,0.000330779
+1992-12,votes: trend + carry + chart,0.0692401
+1993-01,all agree: trend + season + carry + chart,0.0119345
+1993-02,all agree: trend + season + carry + chart,-0.00796859
+1993-03,all agree: trend + season + carry + chart,0.0131566
+1993-04,all agree: trend + season + carry + chart,0.00737515
+1993-05,all agree: trend + season + carry + chart,0.0677529
+1993-06,all agree: trend + season + carry + chart,0.0162904
+1993-07,all agree: trend + season + carry + chart,0.0278501
+1993-08,all agree: trend + season + carry + chart,-0.0814501
+1993-09,all agree: trend + season + carry + chart,-0.0289005
+1993-10,all agree: trend + season + carry + chart,-0.0494897
+1993-11,all agree: trend + season + carry + chart,0.0126366
+1993-12,all agree: trend + season + carry + chart,0.0173648
+1994-01,score: trend + carry + chart,-0.0142577
+1994-02,score: trend + carry + chart,-0.00429144
+1994-03,score: trend + carry + chart,0.00412061
+1994-04,score: trend + carry + chart,-0.0190303
+1994-05,score: trend + carry + chart,-0.0108387
+1994-06,score: trend + carry + chart,-0.0132245
+1994-07,score: trend + carry + chart,-0.0373163
+1994-08,score: trend + carry + chart,-0.0106555
+1994-09,score: trend + carry + chart,0.0292123
+1994-10,score: trend + carry + chart,-0.0144086
+1994-11,score: trend + carry + chart,0.076466
+1994-12,score: trend + carry + chart,0.0140858
+1995-01,score: trend + carry + chart,-0.012316
+1995-02,score: trend + carry + chart,0.0442612
+1995-03,score: trend + carry + chart,-0.0421624
+1995-04,score: trend + carry + chart,-0.00554059
+1995-05,score: trend + carry + chart,-0.0422876
+1995-06,score: trend + carry + chart,0.00448563
+1995-07,score: trend + carry + chart,-0.0204212
+1995-08,score: trend + carry + chart,0.00574369
+1995-09,score: trend + carry + chart,0.0461799
+1995-10,score: trend + carry + chart,0.00320828
+1995-11,score: trend + carry + chart,0.0134325
+1995-12,score: trend + carry + chart,0.0504308
+1996-01,all but one: trend + carry + chart,-0.0223342
+1996-02,all but one: trend + carry + chart,-0.0158357
+1996-03,all but one: trend + carry + chart,0.0235715
+1996-04,all but one: trend + carry + chart,0.0531594
+1996-05,all but one: trend + carry + chart,-0.0297383
+1996-06,all but one: trend + carry + chart,0.0607246
+1996-07,all but one: trend + carry + chart,0.00663178
+1996-08,all but one: trend + carry + chart,0.0664619
+1996-09,all but one: trend + carry + chart,0.0490248
+1996-10,all but one: trend + carry + chart,-0.0102456
+1996-11,all but one: trend + carry + chart,0.0301444
+1996-12,all but one: trend + carry + chart,0.0369082
+1997-01,all but one: trend + carry + chart,0.0383615
+1997-02,all but one: trend + carry + chart,-0.0695552
+1997-03,all but one: trend + carry + chart,0.0338114
+1997-04,all but one: trend + carry + chart,-0.0259523
+1997-05,all but one: trend + carry + chart,0.0207489
+1997-06,all but one: trend + carry + chart,4.53707e-05
+1997-07,all but one: trend + carry + chart,-0.0278991
+1997-08,all but one: trend + carry + chart,-0.0449886
+1997-09,all but one: trend + carry + chart,0.000561598
+1997-10,all but one: trend + carry + chart,-0.0338176
+1997-11,all but one: trend + carry + chart,-0.00301923
+1997-12,all but one: trend + carry + chart,0.0102606
+1998-01,score: trend + carry + chart,-0.0170727
+1998-02,score: trend + carry + chart,0.0133239
+1998-03,score: trend + carry + chart,0.0430378
+1998-04,score: trend + carry + chart,0.0335488
+1998-05,score: trend + carry + chart,-0.0100546
+1998-06,score: trend + carry + chart,-0.00536891
+1998-07,score: trend + carry + chart,0.0725717
+1998-08,score: trend + carry + chart,0.046137
+1998-09,score: trend + carry + chart,-0.0581072
+1998-10,score: trend + carry + chart,-0.0404133
+1998-11,score: trend + carry + chart,0.0857179
+1998-12,score: trend + carry + chart,0.0237826
+1999-01,score: trend + season + carry + chart,0.0018966
+1999-02,score: trend + season + carry + chart,0.0844336
+1999-03,score: trend + season + carry + chart,-0.0490526
+1999-04,score: trend + season + carry + chart,0.0394005
+1999-05,score: trend + season + carry + chart,0.0193718
+1999-06,score: trend + season + carry + chart,-0.0661427
+1999-07,score: trend + season + carry + chart,0.00929741
+1999-08,score: trend + season + carry + chart,-0.0185334
+1999-09,score: trend + season + carry + chart,0.0217904
+1999-10,score: trend + season + carry + chart,0.00866794
+1999-11,score: trend + season + carry + chart,0.0347632
+1999-12,score: trend + season + carry + chart,0.0386872
+2000-01,score: trend + season + chart,-0.000640141
+2000-02,score: trend + season + chart,0.0507889
+2000-03,score: trend + season + chart,-0.0447225
+2000-04,score: trend + season + chart,0.00940043
+2000-05,score: trend + season + chart,-0.0435362
+2000-06,score: trend + season + chart,0.0183439
+2000-07,score: trend + season + chart,-0.0104824
+2000-08,score: trend + season + chart,0.0223061
+2000-09,score: trend + season + chart,-0.00816932
+2000-10,score: trend + season + chart,0.0171692
+2000-11,score: trend + season + chart,0.0103413
+2000-12,score: trend + season + chart,0.00464698
+2001-01,alone: trend,-0.0102865
+2001-02,alone: trend,0.000831161
+2001-03,alone: trend,0.0402487
+2001-04,alone: trend,0.0206884
+2001-05,alone: trend,0.00147449
+2001-06,alone: trend,-0.0253831
+2001-07,alone: trend,-0.0683232

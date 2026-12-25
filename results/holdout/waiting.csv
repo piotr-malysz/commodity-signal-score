@@ -1,0 +1,17 @@
+rule,k,signals,votes,book,kept,formula,formula_as_seen
+all agree,2,trend + season,0.493737,0.490606,0.993659,1,1
+all agree,2,trend + carry,0.91789,0.929137,1.01225,1,1
+all agree,2,trend + chart,0.837253,0.813867,0.972068,1,1
+all agree,2,season + carry,0.253776,0.189775,0.747805,1,1
+all agree,2,season + chart,0.23996,0.270289,1.12639,1,1
+all agree,2,carry + chart,0.675967,0.627193,0.927845,1,1
+all agree,3,trend + season + carry,0.687527,0.58704,0.853842,0.866025,0.898669
+all but one,3,trend + season + carry,0.687527,0.625024,0.90909,0.866025,0.869038
+all agree,3,trend + season + chart,0.696258,0.561824,0.80692,0.866025,0.903336
+all but one,3,trend + season + chart,0.696258,0.67071,0.963307,0.866025,0.870088
+all agree,3,trend + carry + chart,0.920501,0.773466,0.840267,0.866025,0.933992
+all but one,3,trend + carry + chart,0.920501,0.928398,1.00858,0.866025,0.882961
+all agree,3,season + carry + chart,0.443984,0.612076,1.3786,0.866025,0.884799
+all but one,3,season + carry + chart,0.443984,0.193,0.434699,0.866025,0.866937
+all agree,4,trend + season + carry + chart,0.799978,0.756856,0.946096,0.707107,0.797083
+all but one,4,trend + season + carry + chart,0.799978,0.675177,0.843993,0.948683,0.943058

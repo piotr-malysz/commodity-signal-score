@@ -1,0 +1,6 @@
+hypothesis,what,research,holdout,t_of_the_change,both,t_of_both
+H1,the calendar earns after costs,0.609046,-0.0251152,-1.6887,0.230221,1.25004
+H2,"the score of trend, season and carry beats the trend alone",0.361633,-0.161988,-1.67124,0.0400722,0.26273
+H3,adding up beats waiting until three or four signals agree (main test),0.248008,0.155293,-0.69929,0.20816,3.17145
+H4,the strength of a signal says more than its vote,0.132382,0.103895,-0.368811,0.122172,3.29848
+H6,the score beats the rule with the best past,0.257095,0.170406,-0.362216,0.233558,2.1943

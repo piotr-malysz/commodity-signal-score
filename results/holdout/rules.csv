@@ -1,0 +1,44 @@
+rule,sharpe
+all agree: trend + carry,0.929137
+all but one: trend + carry + chart,0.928398
+score: trend + carry + chart,0.927392
+alone: trend,0.925344
+votes: trend + carry + chart,0.920501
+votes: trend + carry,0.91789
+score: trend + season + carry + chart,0.905895
+score: trend + chart,0.874545
+score: trend + carry,0.857598
+score: trend + season + chart,0.852462
+votes: trend + chart,0.837253
+"trend, vetoed by the season",0.816583
+all agree: trend + chart,0.813867
+votes: trend + season + carry + chart,0.799978
+all agree: trend + carry + chart,0.773466
+score: trend + season + carry,0.763356
+all agree: trend + season + carry + chart,0.756856
+votes: trend + season + chart,0.696258
+votes: trend + season + carry,0.687527
+score: carry + chart,0.685085
+votes: carry + chart,0.675967
+all but one: trend + season + carry + chart,0.675177
+all but one: trend + season + chart,0.67071
+score: trend + season,0.64532
+all agree: carry + chart,0.627193
+all but one: trend + season + carry,0.625024
+score: season + carry + chart,0.618621
+all agree: season + carry + chart,0.612076
+all agree: trend + season + carry,0.58704
+alone: chart,0.565337
+all agree: trend + season + chart,0.561824
+score: season + chart,0.49821
+votes: trend + season,0.493737
+all agree: trend + season,0.490606
+votes: season + carry + chart,0.443984
+alone: carry,0.408945
+score: season + carry,0.335492
+all agree: season + chart,0.270289
+votes: season + carry,0.253776
+votes: season + chart,0.23996
+all but one: season + carry + chart,0.193
+all agree: season + carry,0.189775
+alone: season,-0.0251152
