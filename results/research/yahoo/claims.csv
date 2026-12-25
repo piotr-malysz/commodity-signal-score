@@ -1,0 +1,6 @@
+hypothesis,what,book,other,estimate,lo90,hi90,p
+H1,the calendar earns after costs,0.577082,,0.577082,0.111439,1.03696,0.0182
+H2,the score of trend and season beats the trend alone,0.785489,0.388024,0.397465,0.0665053,0.733772,0.0256
+H3,"adding up beats waiting until trend, season and chart agree",0.768975,0.571797,0.197178,0.00615256,0.411712,0.0452
+H4,the strength of these three says more than their votes,0.768975,0.614726,0.154249,0.0765568,0.240756,0.0002
+,the volume earns after costs,-0.672974,,-0.672974,-1.09638,-0.26038,0.998

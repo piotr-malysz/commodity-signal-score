@@ -1,0 +1,7 @@
+hypothesis,what,book,other,estimate,lo90,hi90,p,verdict,formula
+H1,the calendar earns after costs,-0.0251152,,-0.0251152,-0.416199,0.367769,0.5444,wrong sign,
+H2,"the score of trend, season and carry beats the trend alone",0.763356,0.925344,-0.161988,-0.470944,0.169391,0.7884,wrong sign,
+H3,adding up beats waiting until three or four signals agree (main test),0.813545,0.658252,0.155293,-0.00110798,0.328282,0.0516,"right sign, not proven",
+H4,the strength of a signal says more than its vote,0.813545,0.70965,0.103895,0.00100351,0.204549,0.0482,holds,
+H5,waiting costs what the formula says: share of the Sharpe ratio left,0.658252,0.70965,0.927574,0.731449,1.12006,,does not hold,0.830196
+H6,the score beats the rule with the best past,0.88599,0.715584,0.170406,-0.162003,0.510052,0.1894,"right sign, not proven",

@@ -1,0 +1,4 @@
+sample,holdout,research,later
+holdout,1,0.305195,0.405618
+research,0.305195,1,-0.0826034
+later,0.405618,-0.0826034,1

@@ -1,0 +1,25 @@
+market,name,sector,from,months,vol_pct
+CL,WTI crude oil,energy,2000-10,10,23.1525
+BZ,Brent crude oil,energy,1999-08,24,31.5478
+HO,heating oil,energy,1990-03,137,28.3577
+RB,gasoline,energy,1995-01,79,28.3823
+GO,gasoil,energy,1996-06,62,29.1649
+NG,natural gas,energy,2000-08,12,39.1922
+GC,gold,metals,1985-04,196,17.4512
+SI,silver,metals,1981-01,227,27.6912
+PL,platinum,metals,1981-01,245,25.3986
+PA,palladium,metals,1987-06,170,30.2928
+ZC,corn,grains,1982-11,225,18.7855
+ZW,Chicago wheat,grains,1984-01,211,18.187
+ZS,soybeans,grains,1995-10,70,19.0577
+ZM,soybean meal,grains,1981-01,246,21.9114
+ZL,soybean oil,grains,1981-01,247,22.5921
+ZO,oats,grains,1981-01,165,27.1426
+ZR,rough rice,grains,1998-08,36,20.6791
+SB,sugar,softs,1981-01,247,34.5485
+CC,cocoa,softs,1981-01,247,28.2036
+CT,cotton,softs,1981-01,247,19.6648
+OJ,orange juice,softs,1981-01,247,26.5413
+LE,live cattle,livestock,1981-11,237,11.0097
+GF,feeder cattle,livestock,1987-02,174,13.3319
+HE,lean hogs,livestock,1984-10,200,16.7614

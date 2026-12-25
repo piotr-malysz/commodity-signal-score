@@ -1,0 +1,22 @@
+market,name,sector,from,months,vol_pct
+CL,WTI crude oil,energy,2001-09,220,36.6097
+HO,heating oil,energy,2001-10,219,32.7435
+RB,gasoline,energy,2001-12,217,37.1277
+NG,natural gas,energy,2001-09,220,50.0079
+GC,gold,metals,2001-09,220,17.7177
+SI,silver,metals,2001-09,220,31.1566
+HG,copper,metals,2005-09,172,27.5226
+PL,platinum,metals,2001-08,166,21.2156
+PA,palladium,metals,2001-08,184,33.218
+ZC,corn,grains,2001-08,221,27.5275
+ZW,Chicago wheat,grains,2001-08,221,31.4692
+KE,Kansas wheat,grains,2005-09,172,28.8982
+ZS,soybeans,grains,2001-10,219,24.5433
+ZM,soybean meal,grains,2001-08,218,27.2986
+ZL,soybean oil,grains,2001-08,221,23.2842
+SB,sugar,softs,2001-08,221,32.0941
+KC,coffee,softs,2010-06,115,32.4519
+CT,cotton,softs,2001-08,221,28.4781
+LE,live cattle,livestock,2002-04,196,15.733
+GF,feeder cattle,livestock,2002-05,212,14.5639
+HE,lean hogs,livestock,2002-01,216,24.55

@@ -1,0 +1,2 @@
+rules,months,best,benchmark,p_alone,p_reality_check,p_spa
+43,221,score: trend + season + carry,alone: trend,0.0488,0.3042,0.2046

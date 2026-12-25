@@ -1,0 +1,52 @@
+month,rule,result
+2020-01,score: trend + season + carry,0.0375271
+2020-02,score: trend + season + carry,-0.00329487
+2020-03,score: trend + season + carry,-0.117159
+2020-04,score: trend + season + carry,0.0403802
+2020-05,score: trend + season + carry,-0.0244571
+2020-06,score: trend + season + carry,-0.0297702
+2020-07,score: trend + season + carry,0.015505
+2020-08,score: trend + season + carry,-0.0235093
+2020-09,score: trend + season + carry,-0.0179012
+2020-10,score: trend + season + carry,0.015822
+2020-11,score: trend + season + carry,-0.0185252
+2020-12,score: trend + season + carry,0.0344835
+2021-01,score: trend + season + carry + chart,-0.0103481
+2021-02,score: trend + season + carry + chart,0.0394702
+2021-03,score: trend + season + carry + chart,-0.0111227
+2021-04,score: trend + season + carry + chart,0.0312985
+2021-05,score: trend + season + carry + chart,0.000985783
+2021-06,score: trend + season + carry + chart,0.0248587
+2021-07,score: trend + season + carry + chart,0.0195737
+2021-08,score: trend + season + carry + chart,-0.00049169
+2021-09,score: trend + season + carry + chart,0.0826638
+2021-10,score: trend + season + carry + chart,0.0167349
+2021-11,score: trend + season + carry + chart,-0.0274702
+2021-12,score: trend + season + carry + chart,-0.0197265
+2022-01,score: trend + season,0.00178614
+2022-02,score: trend + season,0.0351167
+2022-03,score: trend + season,0.0611568
+2022-04,score: trend + season,0.0565582
+2022-05,score: trend + season,0.0515784
+2022-06,score: trend + season,-0.00596325
+2022-07,score: trend + season,-0.0408059
+2022-08,score: trend + season,0.0229646
+2022-09,score: trend + season,-0.0413456
+2022-10,score: trend + season,-0.00425012
+2022-11,score: trend + season,-0.0177721
+2022-12,score: trend + season,0.0146876
+2023-01,score: trend + season,-0.0101022
+2023-02,score: trend + season,-0.0236683
+2023-03,score: trend + season,-0.0286346
+2023-04,score: trend + season,-0.00502006
+2023-05,score: trend + season,0.0121046
+2023-06,score: trend + season,0.000672673
+2023-07,score: trend + season,-0.0134498
+2023-08,score: trend + season,-0.00245426
+2023-09,score: trend + season,-0.00367262
+2023-10,score: trend + season,0.0108179
+2023-11,score: trend + season,0.0198988
+2023-12,score: trend + season,-0.00981297
+2024-01,score: trend + season + carry + chart,0.0397775
+2024-02,score: trend + season + carry + chart,0.0434124
+2024-03,score: trend + season + carry + chart,0.0225552

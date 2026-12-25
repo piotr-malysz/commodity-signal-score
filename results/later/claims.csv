@@ -1,0 +1,6 @@
+hypothesis,what,book,other,estimate,lo90,hi90,p,months
+H1,the calendar earns after costs,0.255095,,0.255095,-0.456979,1.06901,0.3002,51
+H2,"the score of trend, season and carry beats the trend alone",0.636642,0.737028,-0.100386,-0.820671,0.714851,0.5774,51
+H3,adding up beats waiting until three or four signals agree (main test),1.00463,1.45817,-0.453539,-0.940352,0.0458184,0.9312,51
+H4,the strength of a signal says more than its vote,1.00463,1.08843,-0.0838009,-0.298076,0.18902,0.7172,51
+H6,the score beats the rule with the best past,0.636642,0.50538,0.131261,-0.106593,0.496575,0.1854,51
