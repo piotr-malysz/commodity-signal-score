@@ -3,7 +3,7 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 import pytest
-from conftest import flat_bars, market_panel, restless
+from conftest import flat_bars, restless
 
 from signalscore import guard, prices, study
 from signalscore.config import BY_CONTRACT, SCORE, SIGNALS, Sample
@@ -12,18 +12,6 @@ from signalscore.search import name
 
 def verdict(tables, h):
     return tables.set_index("hypothesis").loc[h]
-
-
-@pytest.fixture(scope="module")
-def planted():
-    """Four independent signals, each of which moves the month that follows it by the same small amount."""
-    rng = np.random.default_rng(8)
-    p = market_panel(0.012 * rng.standard_normal((7000, 27)))
-    s = {n: rng.choice([-1.0, 1.0], (len(p.months), 27)) for n in SIGNALS}
-    drift = 0.0004 * sum(s.values())
-    for i, (a, b) in enumerate(zip(p.ends[:-1], p.ends[1:], strict=True)):
-        p.r[a + 2:b + 2] += drift[i]
-    return study.case(p, known=s)
 
 
 @pytest.fixture(scope="module")

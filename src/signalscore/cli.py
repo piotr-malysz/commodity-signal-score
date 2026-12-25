@@ -1,4 +1,4 @@
-"""Command line: signalscore data | run --sample research|holdout|later."""
+"""Command line: signalscore data | run --sample research|holdout|later | after | figures | now."""
 import argparse
 import logging
 import sys
@@ -27,6 +27,24 @@ def _run(args) -> None:
     print(f"\ntables: {folder}/")
 
 
+def _after(args) -> None:
+    from . import after
+    folder = after.run(args.data)
+    print(pd.read_csv(folder / "by_years.csv").round(2).to_string(index=False))
+    print(f"\ntables: {folder}/")
+
+
+def _figures(args) -> None:
+    from . import figures
+    for path in figures.study_figures():
+        print(path)
+
+
+def _now(args) -> None:
+    from . import now
+    print(now.report(args.data))
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="signalscore", description=__doc__)
     p.add_argument("-v", "--verbose", action="store_true")
@@ -40,6 +58,11 @@ def parser() -> argparse.ArgumentParser:
     r.add_argument("--force", action="store_true", help="score a sample again; the rerun is recorded")
     r.add_argument("--reason", default="", help="note for the record of a rerun")
     r.set_defaults(func=_run)
+    sub.add_parser("after", parents=[shared], help="after the scoring: by votes, by decade, by rule"
+                   ).set_defaults(func=_after)
+    sub.add_parser("figures", parents=[shared], help="the figures, from the tables").set_defaults(func=_figures)
+    sub.add_parser("now", parents=[shared], help="signals and positions in every market today"
+                   ).set_defaults(func=_now)
     return p
 
 
