@@ -367,11 +367,11 @@ Works marked with \* are cited from their abstract or parts of the text.
 - **Adding up.** Fernandez-Perez, Fuertes and Miffre (2019) compare ways to combine styles in futures. For 43
   commodities from 1989 to 2017 single styles have Sharpe ratios of 0.16 to 0.59 and their equal sum 0.97, and no
   refined weighting does better. The score of four signals here has 1.05, 0.91 and 1.13.
-- **Seasons.** Keloharju, Linnainmaa and Nyberg (2016)\* find 0.93% a month (t = 1.93) in 24 commodities from 1970 to
-  2011. Li et al. (2024)\* see most of it in the 1990s and little lately. Butler, Butler and Zawadzki (2026)\* add
-        seasonality to a book of 50 futures and raise its Sharpe ratio from 0.80 to 1.04, with a correlation of 0.01 to
-        the trend. Kosch and Forsberg (2026)\* test seasonal models on 15 commodities from 2016 to 2024 and prove no
-        gain over holding them. The correlation here is as low, but outside the research years the gain is missing.
+- **Seasons.** In 24 commodities Keloharju, Linnainmaa and Nyberg (2016)\* find 0.93% a month (t = 1.93) between 1970
+  and 2011. Li et al. (2024)\* see most of it in the 1990s and little lately. Butler, Butler and Zawadzki (2026)\* add
+  seasonality to a book of 50 futures and raise its Sharpe ratio from 0.80 to 1.04, with a correlation of 0.01 to the
+  trend. Kosch and Forsberg (2026)\* test seasonal models on 15 commodities from 2016 to 2024 and prove no gain over
+  holding them. The correlation here is as low, but outside the research years the gain is missing.
 - **The veto.** Baltas (2016)\* lifts the Sharpe ratio of a commodity trend from 0.71 to 0.81 between 1992 and 2015 by
   closing what stands against the season. In this study that worked in the research sample only.
 - **Rules from the chart.** Marshall, Cahan and Cahan (2008)\* try more than 7,000 rules, on-balance volume among them,
@@ -436,6 +436,6 @@ Fernandez-Perez, Fuertes and Miffre (2019)
 
 ## Acknowledgements
 
-The swing model was inspired by the freeCodeCamp.org course [Algorithmic Trading - Machine Learning & Quant Strategies
-Course with Python](https://www.youtube.com/watch?v=9Y3yaoi9rUQ) taught by Lachezar ([course
-code](https://github.com/Luchkata/Algorithmic_Trading_Machine_Learning)).
+The swing model was inspired by the freeCodeCamp.org course
+[Algorithmic Trading - Machine Learning & Quant Strategies Course with Python](https://www.youtube.com/watch?v=9Y3yaoi9rUQ)
+taught by Lachezar ([course code](https://github.com/Luchkata/Algorithmic_Trading_Machine_Learning)).
