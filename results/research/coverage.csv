@@ -1,0 +1,28 @@
+market,name,sector,from,months,vol_pct
+CL,WTI crude oil,energy,2001-08,193,28.5547
+BZ,Brent crude oil,energy,2001-08,221,32.3182
+HO,heating oil,energy,2001-08,221,30.7271
+RB,gasoline,energy,2001-08,221,32.5344
+GO,gasoil,energy,2001-08,221,28.8983
+NG,natural gas,energy,2001-08,208,42.7237
+GC,gold,metals,2001-08,198,17.5403
+SI,silver,metals,2001-08,194,29.6833
+HG,copper,metals,2005-09,160,26.9422
+PL,platinum,metals,2001-08,178,22.2277
+PA,palladium,metals,2001-08,217,32.0399
+ZC,corn,grains,2001-08,169,25.1221
+ZW,Chicago wheat,grains,2001-08,221,26.6779
+KE,Kansas wheat,grains,2005-10,109,28.2985
+ZS,soybeans,grains,2001-08,196,21.3178
+ZM,soybean meal,grains,2001-08,221,25.5483
+ZL,soybean oil,grains,2001-08,220,22.9331
+ZO,oats,grains,2001-08,137,32.1601
+ZR,rough rice,grains,2001-08,219,23.1058
+SB,sugar,softs,2001-08,221,28.6908
+CC,cocoa,softs,2001-08,219,28.373
+CT,cotton,softs,2001-08,219,25.744
+OJ,orange juice,softs,2001-08,219,29.9781
+LE,live cattle,livestock,2001-08,221,13.261
+GF,feeder cattle,livestock,2001-08,221,15.4505
+HE,lean hogs,livestock,2001-08,221,20.1187
+DC,milk,livestock,2006-05,163,19.7121

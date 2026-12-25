@@ -1,47 +1,31 @@
-# commodity-swing-model
+# commodity-signal-score
 
-Does a swing-trading rule on commodity ETFs (On-Balance Volume, Ichimoku and monthly seasonality, with ATR stops and
-volatility-targeted sizing) beat holding the ETF once the parameter search is accounted for?
+Should a commodity book wait until its signals agree, or add them up?
 
-**Answer: no.** Across GLD, SLV, USO, DBA and UNG, no rule of the grid beats buy-and-hold after the data-snooping
-correction. The only rule that beats cash is in gold, and it does so by being long a rising market.
+The swing model with which this repository began opened a position only when season, volume and three Ichimoku conditions
+all pointed the same way. This version keeps those signals and asks whether waiting for agreement is worth it: with 27
+futures, a trend and a carry signal next to the season and the chart, and years that no rule has seen.
 
-## Key results
+## What is tested
 
-Full history of each ETF to December 2026, both directions, default costs; the best of 27 parameter sets, tested
-with Hansen's SPA (stationary bootstrap over all 27 rules).
+The rules below were fixed on 2001–2019. The years 1981–2001 and those from 2020 are scored once, by
+`signalscore run`, which refuses a second run.
 
-| ETF | Best rule vs cash: Sharpe | SPA p | Best rule vs buy-and-hold: excess Sharpe | SPA p |
-|---|---:|---:|---:|---:|
-| GLD | 0.52 | **0.037** | -0.25 | 1.000 |
-| SLV | 0.33 | 0.227 | -0.23 | 1.000 |
-| USO | 0.27 | 0.382 | 0.10 | 0.434 |
-| DBA | 0.12 | 0.681 | -0.09 | 1.000 |
-| UNG | -0.15 | 1.000 | 0.36 | 0.083 |
+| | Hypothesis | It holds if |
+|---|---|---|
+| H1 | The calendar earns after costs | Sharpe ratio of the season alone above zero, one-sided p < 5% |
+| H2 | The score of trend, season and carry beats the trend alone | difference of the Sharpe ratios above zero, p < 5% |
+| **H3** | **Adding up beats waiting until all agree** (main test) | the same, on average over the five combinations of three or four signals |
+| H4 | The strength of a signal says more than its vote | the same, score against votes |
+| H5 | Waiting costs what a formula for independent signals says | share of the Sharpe ratio left within 0.15 of the formula, and nearer to it than to 1 |
+| H6 | The score beats the rule with the best past, picked anew every January | difference above zero, p < 5% |
+| H7 | A stop at 2 ATR, filled at its price, helps the score | the same, on front contracts with highs and lows |
 
-UNG lost money through contango, so a rule that is often short beats holding it, but not significantly once the
-search is counted. For GLD against cash the best rule alone has p = 0.008, against 0.037-0.089 after the
-correction: that gap is the data-snooping bias.
+## Run it
 
-![Best rule of the grid against holding the ETF](results/best_rule_vs_hold.png)
-
-*Growth of 1 under the best of the 27 rules and under holding each ETF, daily data to 11 December 2026 (`scripts/best_rule_chart.py`). In USO and UNG the rule ends above holding, but not significantly once the search over 27 rules is counted.*
-
-## How it was done
-
-- **Signals:** a bull and a bear score from five conditions (seasonal month, OBV against its 10-day average, Tenkan
-  against Kijun, close against the cloud, close against 26 bars ago); by default all five must agree.
-- **Execution:** signals on the close, fills at the next open; ATR stop and target, signal and time exits; size is
-  target volatility over realized volatility; 5 bp a side.
-- **Out of sample:** walk-forward with the seasonal months and the grid re-estimated on each training window, a
-  random-entry benchmark for the entry timing, and White's Reality Check and Hansen's SPA for the whole search.
-
-## More
-
-- [DETAILS.md](DETAILS.md): how to install and run it, the strategy and exits, walk-forward options, the Python API,
-  metrics, project layout, known limitations, references and acknowledgements
-
-## Data and licence
-
-Prices are downloaded from Yahoo Finance at run time, or read from a CSV with `--csv`. For research and education
-only, not investment advice. Code: MIT.
+```bash
+pip install -r requirements-lock.txt && pip install -e . --no-deps
+signalscore data                       # snapshots of the prices, compared with results/data.csv
+signalscore run --sample research      # about 20 seconds
+pytest
+```

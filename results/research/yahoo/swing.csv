@@ -1,0 +1,7 @@
+model,from,estimate,lo90,hi90,p,before_costs,formula
+rule picked every January by its past,2005-08,0.147559,-0.328527,0.608772,0.3056,,
+"all five conditions, stop 2 ATR, target 3 ATR",2005-08,0.238789,-0.261242,0.710251,0.2148,,
+"no stops, renewed daily: at least 5 of 5",2001-08,0.0655304,-0.371347,0.478359,0.4012,0.276028,0.559017
+"no stops, renewed daily: at least 4 of 5",2001-08,0.0649246,-0.388977,0.502451,0.4028,0.375353,0.912871
+"no stops, renewed daily: at least 3 of 5",2001-08,0.043184,-0.424839,0.495083,0.4304,0.324234,0.838525
+"no stops, renewed daily: votes added up",2001-08,0.0886155,-0.374499,0.538295,0.3732,0.416174,

@@ -1,0 +1,162 @@
+month,rule,result
+2006-08,score: trend + season + carry,-0.00801041
+2006-09,score: trend + season + carry,-0.0279021
+2006-10,score: trend + season + carry,0.0390291
+2006-11,score: trend + season + carry,0.0010432
+2006-12,score: trend + season + carry,0.0328945
+2007-01,score: trend + season + carry,0.00411442
+2007-02,score: trend + season + carry,0.00194604
+2007-03,score: trend + season + carry,-0.0409144
+2007-04,score: trend + season + carry,0.00901044
+2007-05,score: trend + season + carry,-0.0162991
+2007-06,score: trend + season + carry,-0.0112374
+2007-07,score: trend + season + carry,0.0170047
+2007-08,score: trend + season + carry,0.0217883
+2007-09,score: trend + season + carry,-0.0247923
+2007-10,score: trend + season + carry,-0.000558184
+2007-11,score: trend + season + carry,0.0229492
+2007-12,score: trend + season + carry,0.0216375
+2008-01,"trend, vetoed by the season",0.0509361
+2008-02,"trend, vetoed by the season",0.112782
+2008-03,"trend, vetoed by the season",-0.0415592
+2008-04,"trend, vetoed by the season",0.0108597
+2008-05,"trend, vetoed by the season",0.0151905
+2008-06,"trend, vetoed by the season",0.0579367
+2008-07,"trend, vetoed by the season",-0.0679427
+2008-08,"trend, vetoed by the season",-0.0270247
+2008-09,"trend, vetoed by the season",-0.0134831
+2008-10,"trend, vetoed by the season",0.0278032
+2008-11,"trend, vetoed by the season",0.029393
+2008-12,"trend, vetoed by the season",0.0388237
+2009-01,score: trend + season + carry,-0.0162245
+2009-02,score: trend + season + carry,0.00119931
+2009-03,score: trend + season + carry,0.0147194
+2009-04,score: trend + season + carry,0.0124565
+2009-05,score: trend + season + carry,-0.0140207
+2009-06,score: trend + season + carry,0.0328612
+2009-07,score: trend + season + carry,0.0386324
+2009-08,score: trend + season + carry,-0.0237847
+2009-09,score: trend + season + carry,0.00867856
+2009-10,score: trend + season + carry,-0.0193444
+2009-11,score: trend + season + carry,0.0356877
+2009-12,score: trend + season + carry,0.000645797
+2010-01,score: trend + season + carry,0.0359293
+2010-02,score: trend + season + carry,-0.000219783
+2010-03,score: trend + season + carry,0.0231028
+2010-04,score: trend + season + carry,0.0117366
+2010-05,score: trend + season + carry,-0.025709
+2010-06,score: trend + season + carry,-0.0111519
+2010-07,score: trend + season + carry,-0.0424045
+2010-08,score: trend + season + carry,0.00116596
+2010-09,score: trend + season + carry,0.0341462
+2010-10,score: trend + season + carry,0.0823695
+2010-11,score: trend + season + carry,0.00766456
+2010-12,score: trend + season + carry,0.0451753
+2011-01,score: trend + season + carry,-0.0320377
+2011-02,score: trend + season + carry,0.00814647
+2011-03,score: trend + season + carry,-0.0155158
+2011-04,score: trend + season + carry,0.0165718
+2011-05,score: trend + season + carry,0.000210914
+2011-06,score: trend + season + carry,0.00857521
+2011-07,score: trend + season + carry,0.0412632
+2011-08,score: trend + season + carry,-0.00544611
+2011-09,score: trend + season + carry,-0.0185527
+2011-10,score: trend + season + carry,0.0186286
+2011-11,score: trend + season + carry,0.0751497
+2011-12,score: trend + season + carry,0.0020875
+2012-01,score: trend + season + carry,0.0651929
+2012-02,score: trend + season + carry,-0.00394483
+2012-03,score: trend + season + carry,-0.00591564
+2012-04,score: trend + season + carry,0.0206607
+2012-05,score: trend + season + carry,-0.0772672
+2012-06,score: trend + season + carry,-0.0292666
+2012-07,score: trend + season + carry,-0.0100068
+2012-08,score: trend + season + carry,0.0363795
+2012-09,score: trend + season + carry,-0.00977698
+2012-10,score: trend + season + carry,-0.00556867
+2012-11,score: trend + season + carry,-0.016976
+2012-12,score: trend + season + carry,-0.0227582
+2013-01,score: trend + season + carry,0.0117036
+2013-02,score: trend + season + carry,-0.0199352
+2013-03,score: trend + season + carry,0.0119117
+2013-04,score: trend + season + carry,0.0142655
+2013-05,score: trend + season + carry,0.0248569
+2013-06,score: trend + season + carry,0.0171294
+2013-07,score: trend + season + carry,0.0242672
+2013-08,score: trend + season + carry,0.0156583
+2013-09,score: trend + season + carry,-0.0312589
+2013-10,score: trend + season + carry,-0.00648429
+2013-11,score: trend + season + carry,0.0224176
+2013-12,score: trend + season + carry,-0.000783455
+2014-01,score: trend + season + carry,0.092431
+2014-02,score: trend + season + carry,-0.0248944
+2014-03,score: trend + season + carry,-0.0142803
+2014-04,score: trend + season + carry,0.0141784
+2014-05,score: trend + season + carry,0.0230044
+2014-06,score: trend + season + carry,-0.00674269
+2014-07,score: trend + season + carry,0.0343662
+2014-08,score: trend + season + carry,0.0479668
+2014-09,score: trend + season + carry,0.081536
+2014-10,score: trend + season + carry,0.0652481
+2014-11,score: trend + season + carry,0.0766538
+2014-12,score: trend + season + carry,0.0839008
+2015-01,score: trend + season + carry,0.0377625
+2015-02,score: trend + season + carry,-0.0293807
+2015-03,score: trend + season + carry,-0.00581695
+2015-04,score: trend + season + carry,0.0117973
+2015-05,score: trend + season + carry,0.0259323
+2015-06,score: trend + season + carry,-0.0124158
+2015-07,score: trend + season + carry,0.0137996
+2015-08,score: trend + season + carry,-0.0111053
+2015-09,score: trend + season + carry,-0.0421539
+2015-10,score: trend + season + carry,-0.0184348
+2015-11,score: trend + season + carry,0.0211762
+2015-12,score: trend + season + carry,0.0427544
+2016-01,score: trend + season + carry,-0.0214166
+2016-02,score: trend + season + carry,0.0287827
+2016-03,score: trend + season + carry,-0.00932115
+2016-04,score: trend + season + carry,-0.0502494
+2016-05,score: trend + season + carry,0.0340813
+2016-06,score: trend + season + carry,-0.0135921
+2016-07,score: trend + season + carry,-0.00386342
+2016-08,score: trend + season + carry,0.0101483
+2016-09,score: trend + season + carry,-0.0536764
+2016-10,score: trend + season + carry,0.00461977
+2016-11,score: trend + season + carry,-0.00867286
+2016-12,score: trend + season + carry,-0.0590443
+2017-01,score: trend + season,0.0225573
+2017-02,score: trend + season,0.00179395
+2017-03,score: trend + season,-0.00673899
+2017-04,score: trend + season,-0.0158721
+2017-05,score: trend + season,-0.0486333
+2017-06,score: trend + season,-0.0644939
+2017-07,score: trend + season,-0.0118188
+2017-08,score: trend + season,0.0359688
+2017-09,score: trend + season,-0.0167578
+2017-10,score: trend + season,0.0364337
+2017-11,score: trend + season,0.00129967
+2017-12,score: trend + season,0.0537243
+2018-01,score: trend + season + carry,-0.0419404
+2018-02,score: trend + season + carry,-0.0300267
+2018-03,score: trend + season + carry,0.0426482
+2018-04,score: trend + season + carry,0.0125359
+2018-05,score: trend + season + carry,-0.0232784
+2018-06,score: trend + season + carry,0.00241835
+2018-07,score: trend + season + carry,-0.0537238
+2018-08,score: trend + season + carry,0.0269823
+2018-09,score: trend + season + carry,0.00494128
+2018-10,score: trend + season + carry,-0.0398505
+2018-11,score: trend + season + carry,-0.0984295
+2018-12,score: trend + season + carry,0.0670306
+2019-01,score: trend + season,-0.0523509
+2019-02,score: trend + season,0.012644
+2019-03,score: trend + season,0.0092678
+2019-04,score: trend + season,0.0347457
+2019-05,score: trend + season,0.0148494
+2019-06,score: trend + season,-0.0247792
+2019-07,score: trend + season,0.031319
+2019-08,score: trend + season,0.0394923
+2019-09,score: trend + season,-0.0626236
+2019-10,score: trend + season,-0.0224198
+2019-11,score: trend + season,0.00621644
+2019-12,score: trend + season,-0.00219755
