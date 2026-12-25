@@ -1,0 +1,9 @@
+years,months,hypothesis,what,book,other,estimate,lo90,hi90,p
+holdout and later,298,H1,the calendar earns after costs,0.0241863,,0.0241863,-0.332553,0.3882,0.4598
+holdout and later,298,H2,"the score of trend, season and carry beats the trend alone",0.740621,0.893576,-0.152955,-0.43641,0.148045,0.794
+holdout and later,298,H3,adding up beats waiting until three or four signals agree (main test),0.842435,0.778311,0.0641237,-0.105134,0.231966,0.2616
+holdout and later,298,H4,the strength of a signal says more than its vote,0.842435,0.766911,0.0755238,-0.0258374,0.175151,0.1086
+all years,519,H1,the calendar earns after costs,0.26652,,0.26652,-0.0278972,0.573581,0.068
+all years,519,H2,"the score of trend, season and carry beats the trend alone",0.892098,0.820577,0.0715212,-0.174766,0.319843,0.323
+all years,519,H3,adding up beats waiting until three or four signals agree (main test),0.889999,0.744722,0.145277,0.0341968,0.254497,0.0152
+all years,519,H4,the strength of a signal says more than its vote,0.889999,0.790154,0.0998446,0.0349334,0.161877,0.0062

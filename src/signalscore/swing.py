@@ -63,7 +63,8 @@ def seasons(p: Panel, history: pd.DataFrame) -> np.ndarray:
 
 def conditions(p: Panel, history: pd.DataFrame) -> dict[str, np.ndarray]:
     """The five conditions and the side of the Kijun, which only closes positions: each -1, 0 or 1 on every day."""
-    high, low, close = (pd.DataFrame(np.log(x)).round(9) for x in (p.bars.high, p.bars.low, p.bars.close))
+    high, low, close = (pd.DataFrame(np.log(np.where(x > 0, x, np.nan))).round(9)          # crude oil fell below zero
+                        for x in (p.bars.high, p.bars.low, p.bars.close))
     lines = signals.cloud(high, low, close)
     out = {"season": seasons(p, history), "volume": signals.on_balance_volume(p.bars)} | lines
     return {name: np.nan_to_num(np.asarray(x)) for name, x in out.items()}

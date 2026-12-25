@@ -1,0 +1,6 @@
+sample,calendar_from,positions,estimate,lo90,hi90,p
+holdout,fewer than 20 years,2147,-0.0495308,-0.441769,0.333772,0.5818
+holdout,20 years or more,1704,0.035224,-0.280232,0.399204,0.4376
+research,fewer than 20 years,851,-0.153475,-0.661812,0.326221,0.7074
+research,20 years or more,4432,0.720645,0.295995,1.16605,0.0014
+later,20 years or more,1309,0.255095,-0.456979,1.06901,0.3002

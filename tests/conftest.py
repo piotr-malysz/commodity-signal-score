@@ -1,12 +1,13 @@
 import urllib.request
 from dataclasses import replace
+from itertools import pairwise
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from signalscore import data, prices
-from signalscore.config import BY_CONTRACT, Sample
+from signalscore import data, prices, study
+from signalscore.config import BY_CONTRACT, SIGNALS, Sample
 
 START, FIRST = "1986-01-01", "2000-01-01"
 
@@ -55,6 +56,19 @@ def seasonal():
     month = pd.bdate_range(START, periods=len(r)).month.to_numpy() - 1
     return market_panel(r + rng.normal(0, 0.0015, (12, 12))[month],
                         carry=np.cumsum(0.002 * rng.standard_normal(r.shape), axis=0))
+
+
+@pytest.fixture(scope="session")
+def planted():
+    """Twenty-seven markets with four independent signals, each of which moves the month that follows it by the same
+    small amount: 4 basis points of the price a day, against a volatility of 1.2%."""
+    rng = np.random.default_rng(8)
+    p = market_panel(0.012 * rng.standard_normal((7000, 27)))
+    s = {n: rng.choice([-1.0, 1.0], (len(p.months), 27)) for n in SIGNALS}
+    drift = 0.0004 * sum(s.values())
+    for i, (a, b) in enumerate(pairwise(p.ends)):
+        p.r[a + 2:b + 2] += drift[i]
+    return study.case(p, known=s)
 
 
 @pytest.fixture(autouse=True)

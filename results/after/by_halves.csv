@@ -1,0 +1,16 @@
+sample,book,total_pct,best,best_pct,sharpe,sharpe_without
+holdout,trend,205.171,"1988, January to June; 1998, July to December",39.866,0.925344,0.835961
+holdout,season,-5.97603,"1981, January to June; 1998, July to December",29.9165,-0.0251152,-0.160025
+holdout,carry,92.699,"1983, July to December; 1999, July to December",34.3548,0.408945,0.277183
+holdout,chart,139.107,"1990, July to December; 1988, January to June",38.4326,0.565337,0.4388
+holdout,score of three,164.922,"1998, July to December; 1990, January to June",38.0426,0.763356,0.625095
+research,trend,146.968,"2014, July to December; 2003, July to December",46.608,0.72522,0.534773
+research,season,125.32,"2008, July to December; 2014, July to December",66.8314,0.609046,0.3292
+research,carry,113.427,"2004, January to June; 2014, July to December",37.7854,0.571765,0.404825
+research,chart,58.5695,"2004, January to June; 2008, July to December",42.4454,0.264522,0.0809253
+research,score of three,227.921,"2014, July to December; 2008, January to June",69.2399,1.08685,0.846448
+later,trend,32.8097,"2022, January to June; 2024, January to June",30.4959,0.737028,0.0706464
+later,season,12.9642,"2022, January to June; 2021, July to December",24.3073,0.255095,-0.306428
+later,carry,20.893,"2022, January to June; 2024, January to June",20.3741,0.427875,0.0130919
+later,chart,43.2267,"2023, January to June; 2020, January to June",23.2631,0.828485,0.591985
+later,score of three,29.8072,"2022, January to June; 2024, January to June",30.4747,0.636642,-0.018333
