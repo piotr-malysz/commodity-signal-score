@@ -1,0 +1,25 @@
+limits_seen_from,sample,labels_changed,hypothesis,what,book,other,estimate,lo90,hi90,p
+half years around the day,holdout,0,H1,the calendar earns after costs,-0.0251152,,-0.0251152,-0.416199,0.367769,0.5444
+half years around the day,holdout,0,H2,"the score of trend, season and carry beats the trend alone",0.763356,0.925344,-0.161988,-0.470944,0.169391,0.7884
+half years around the day,holdout,0,H3,adding up beats waiting until three or four signals agree (main test),0.813545,0.658252,0.155293,-0.00110798,0.328282,0.0516
+half years around the day,holdout,0,H4,the strength of a signal says more than its vote,0.813545,0.70965,0.103895,0.00100351,0.204549,0.0482
+half years around the day,research,0,H1,the calendar earns after costs,0.609046,,0.609046,0.128792,1.0837,0.0176
+half years around the day,research,0,H2,"the score of trend, season and carry beats the trend alone",1.08685,0.72522,0.361633,-0.0245592,0.78323,0.0624
+half years around the day,research,0,H3,adding up beats waiting until three or four signals agree (main test),0.950698,0.702691,0.248008,0.11119,0.397157,0.0022
+half years around the day,research,0,H4,the strength of a signal says more than its vote,0.950698,0.818317,0.132382,0.058889,0.211023,0.001
+half years around the day,later,0,H1,the calendar earns after costs,0.255095,,0.255095,-0.456979,1.06901,0.3002
+half years around the day,later,0,H2,"the score of trend, season and carry beats the trend alone",0.636642,0.737028,-0.100386,-0.820671,0.714851,0.5774
+half years around the day,later,0,H3,adding up beats waiting until three or four signals agree (main test),1.00463,1.45817,-0.453539,-0.940352,0.0458184,0.9312
+half years around the day,later,0,H4,the strength of a signal says more than its vote,1.00463,1.08843,-0.0838009,-0.298076,0.18902,0.7172
+half year before the day,holdout,293,H1,the calendar earns after costs,0.0395694,,0.0395694,-0.358295,0.438526,0.4338
+half year before the day,holdout,293,H2,"the score of trend, season and carry beats the trend alone",0.811402,0.918984,-0.107582,-0.409663,0.215835,0.703
+half year before the day,holdout,293,H3,adding up beats waiting until three or four signals agree (main test),0.841825,0.745835,0.0959895,-0.0507141,0.262781,0.1454
+half year before the day,holdout,293,H4,the strength of a signal says more than its vote,0.841825,0.7972,0.0446251,-0.0359375,0.123838,0.1762
+half year before the day,research,138,H1,the calendar earns after costs,0.598884,,0.598884,0.124394,1.06884,0.0184
+half year before the day,research,138,H2,"the score of trend, season and carry beats the trend alone",1.07066,0.721496,0.34916,-0.0318516,0.765917,0.0664
+half year before the day,research,138,H3,adding up beats waiting until three or four signals agree (main test),0.940121,0.689199,0.250922,0.115279,0.401382,0.0018
+half year before the day,research,138,H4,the strength of a signal says more than its vote,0.940121,0.795072,0.145049,0.067358,0.228117,0.0008
+half year before the day,later,7,H1,the calendar earns after costs,0.28646,,0.28646,-0.439403,1.11504,0.2776
+half year before the day,later,7,H2,"the score of trend, season and carry beats the trend alone",0.662422,0.739302,-0.0768792,-0.801008,0.739851,0.5544
+half year before the day,later,7,H3,adding up beats waiting until three or four signals agree (main test),1.01947,1.34197,-0.322492,-0.739907,0.0980003,0.8974
+half year before the day,later,7,H4,the strength of a signal says more than its vote,1.01947,1.05067,-0.0311988,-0.215842,0.204009,0.6228

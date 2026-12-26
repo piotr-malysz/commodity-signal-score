@@ -19,7 +19,7 @@ after the rules had been committed; January 2020 to March 2024 as an extra check
 | **Adding up beats waiting** until three or four signals agree (main test) | +0.25 (0.11 to 0.40) | **+0.16** (0.00 to 0.33) | -0.45 (-0.94 to 0.05) | not proven, p = 0.052 |
 | **The calendar earns** after costs | 0.61 (0.13 to 1.08) | **-0.03** (-0.42 to 0.37) | 0.26 (-0.46 to 1.07) | no |
 | **Trend, season and carry together beat the trend** | +0.36 (-0.02 to 0.78) | **-0.16** (-0.47 to 0.17) | -0.10 (-0.82 to 0.71) | no |
-| **The strength of a signal says more than its vote** | +0.13 (0.06 to 0.21) | **+0.10** (0.00 to 0.20) | -0.08 (-0.30 to 0.19) | barely, p = 0.048; not from 2020 |
+| **The strength of a signal says more than its vote** | +0.13 (0.06 to 0.21) | **+0.10** (0.00 to 0.20) | -0.08 (-0.30 to 0.19) | not proven: p = 0.048, but 0.18 once price limits are recognised from the past alone |
 | **Waiting costs what the formula says**, share of the Sharpe ratio left | 0.86, formula 0.83 | **0.93**, formula 0.83 | 1.34, formula 0.83 | no |
 | **The score beats the rule with the best past** | +0.26 (0.08 to 0.49) | **+0.17** (-0.16 to 0.51) | +0.13 (-0.11 to 0.50) | not proven |
 | **A stop at 2 ATR helps** if it is filled at its price | +0.28 (0.02 to 0.54) | no highs and lows | +0.12 (-0.30 to 0.47) | not proven |
@@ -37,6 +37,10 @@ December 2026.*
   brought -22, -7, +4, +28 and +68 basis points over all years, at 10% volatility a year. Every vote counts, not only
   the last one, and that is why adding up works. From 2020 almost only the last one paid. This was asked after the
   scoring.
+- **Price limits decide a close call.** Nobody can trade on a day that is locked at the daily limit of the exchange. The
+  files do not mark these days, so the code recognises them by moves that repeat to the tick within half a year before
+  and after. Without the later half year 293 labels change in the holdout. The lead of adding up falls from 0.16 to 0.10
+  (p = 0.15) and that of strength from 0.10 to 0.04. This was asked after the scoring.
 - **The best rule of the past is no guide.** The score of trend, season and carry was the best of 43 rules in the
   research years, with 1.09. In the holdout it came 16th, from 2020 38th.
 - **A stop lives on its fill.** At 2 ATR it added 0.28 to the Sharpe ratio when filled at the stop, 0.11 when filled a

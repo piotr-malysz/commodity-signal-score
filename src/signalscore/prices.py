@@ -97,14 +97,16 @@ def across_rolls(d: pd.DataFrame) -> pd.Series:
     return (price / base - 1).where((price > 0) & (base > 0))
 
 
-def limit_days(price: pd.Series, held: pd.Series) -> pd.Series:
+def limit_days(price: pd.Series, held: pd.Series, past_only: bool = False) -> pd.Series:
     """Days that closed at the daily limit of the exchange: the largest move of the half years around it, repeated to
-    the tick. This looks at later days, but only to recognise a rule that everyone knew at the time."""
+    the tick. This looks at later days, but only to recognise a rule that everyone knew at the time. With ``past_only``
+    the half year before the day has to do, so no label depends on a later price."""
     move = price.diff().abs().where(held == held.shift(1)).round(6).to_numpy()
-    top = pd.Series(move).rolling(2 * HALF_YEAR + 1, center=True, min_periods=60).max().to_numpy()
+    ahead = 0 if past_only else HALF_YEAR
+    top = pd.Series(move).rolling(HALF_YEAR + ahead + 1, center=not past_only, min_periods=60).max().to_numpy()
     out = np.zeros(len(move), bool)
     for i in np.flatnonzero((move > 0) & (move >= 0.999 * top)):
-        near = move[max(0, i - HALF_YEAR):i + HALF_YEAR + 1]
+        near = move[max(0, i - HALF_YEAR):i + ahead + 1]
         out[i] = (np.abs(near - move[i]) <= 1e-4 * move[i]).sum() >= REPEATED
     return pd.Series(out, price.index)
 
@@ -144,12 +146,12 @@ def panel(r: pd.DataFrame, rolled: pd.DataFrame, sample: Sample, slope: pd.DataF
                  ends=last[last >= start - 1], bars=bars)
 
 
-def by_contract(sample: Sample, folder: Path = DATA) -> Panel:
-    """The main source: from the first price to the end of the sample."""
+def by_contract(sample: Sample, folder: Path = DATA, past_only: bool = False) -> Panel:
+    """The main source: from the first price to the end of the sample. ``past_only``: see ``limit_days``."""
     r, rolled, slope = {}, {}, {}
     for m in BY_CONTRACT:
         d = daily(data.contracts(m, HISTORY, sample.end, folder))
-        r[m] = skip_limits(across_rolls(d), limit_days(d["PRICE"], d["PRICE_CONTRACT"]))
+        r[m] = skip_limits(across_rolls(d), limit_days(d["PRICE"], d["PRICE_CONTRACT"], past_only))
         rolled[m] = (d["PRICE_CONTRACT"] != d["PRICE_CONTRACT"].shift(1)) & r[m].notna()
         slope[m] = carry(d)
     return panel(pd.DataFrame(r), pd.DataFrame(rolled), sample, pd.DataFrame(slope))

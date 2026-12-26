@@ -35,9 +35,10 @@ In `yahoo/`: `stops.csv` holds what an ATR stop adds by the price at which it is
 model with its best past setting, with its first setting, and without stops.
 
 In `after/`: `by_votes.csv` has the next month of a market by the votes of four signals, `by_years.csv` goes decade by
-decade, `pooled.csv` takes both test samples and all years together, `stretches.csv` compares adding up with waiting in
-every stretch of 51 months, `by_halves.csv` and `by_memory.csv` ask where the money of the calendar came from,
-`rules.csv` and `rank_correlation.csv` hold the 43 rules in all three samples.
+decade, `pooled.csv` takes both test samples and all years together, `stretches.csv` compares adding up with waiting
+in every stretch of 51 months, `by_halves.csv` and `by_memory.csv` ask where the money of the calendar came from,
+`rules.csv` and `rank_correlation.csv` hold the 43 rules in all three samples, and `price_limits.csv` repeats H1 to H4
+with price limits recognised from the past alone.
 
 Markets are named by their futures: CL WTI crude oil, BZ Brent crude oil, HO heating oil, RB gasoline, GO gasoil, NG
 natural gas, GC gold, SI silver, HG copper, PL platinum, PA palladium, ZC corn, ZW Chicago wheat, KE Kansas wheat, ZS

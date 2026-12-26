@@ -24,7 +24,8 @@ the two is better for a commodity book, what exactly does waiting cost, and does
 - **Prices** are prepared as in [commodity-loss-fatigue](https://github.com/piotr-malysz/commodity-loss-fatigue): one
   close a day, the last of the afternoon where there are hourly prices; on a roll the return of the new contract; closes
   that are locked at the daily limit are skipped, because nobody can trade there, and their move is paid at the next
-  free close.
+  free close. A limit is recognised by moves that repeat to the tick in the half years before and after the day, so this
+  step sees later prices; what the past alone gives is under [After the scoring](#after-the-scoring).
 - **Highs and lows** exist only for the front contracts. Each day is scaled by its close, so that a roll makes no jump.
 - **A market takes part** if it had prices on 45 of the last 61 sessions, at most a fifth of them unchanged, and every
   signal. All rules therefore choose from the same markets.
@@ -140,13 +141,14 @@ samples, to within a millionth of the capital.
 | H1 | the calendar, Sharpe ratio | 0.61 (0.13 to 1.08), p = 0.018 | -0.03 (-0.42 to 0.37), p = 0.544 | 0.26 (-0.46 to 1.07), p = 0.300 | no |
 | H2 | score minus trend | +0.36 (-0.02 to 0.78), p = 0.062 | -0.16 (-0.47 to 0.17), p = 0.788 | -0.10 (-0.82 to 0.71), p = 0.577 | no |
 | **H3** | **score minus all agree** | +0.25 (0.11 to 0.40), p = 0.002 | +0.16 (0.00 to 0.33), p = 0.052 | -0.45 (-0.94 to 0.05), p = 0.931 | **not proven** |
-| H4 | score minus votes | +0.13 (0.06 to 0.21), p = 0.001 | +0.10 (0.00 to 0.20), p = 0.048 | -0.08 (-0.30 to 0.19), p = 0.717 | barely, not from 2020 |
+| H4 | score minus votes | +0.13 (0.06 to 0.21), p = 0.001 | +0.10 (0.00 to 0.20), p = 0.048 | -0.08 (-0.30 to 0.19), p = 0.717 | not proven, see below |
 | H5 | share left by waiting, formula 0.83 | 0.86 (0.65 to 1.04) | 0.93 (0.73 to 1.12) | 1.34 (0.92 to 2.25) | no |
 | H6 | score minus the rule with the best past | +0.26 (0.08 to 0.49), p = 0.002 | +0.17 (-0.16 to 0.51), p = 0.189 | +0.13 (-0.11 to 0.50), p = 0.185 | not proven |
 | H7 | stop at 2 ATR minus no stop | +0.28 (0.02 to 0.54), p = 0.038 | | +0.12 (-0.30 to 0.47), p = 0.325 | not proven |
 
 In brackets 90% intervals. H7 runs to December 2026. H4 is the only claim that passed in the holdout, and with five
-independent tests at 5% chance alone brings a pass in more than one case out of five.
+independent tests at 5% chance alone brings a pass in more than one case out of five. It does not pass (p = 0.18) when
+price limits are recognised without later prices ([After the scoring](#after-the-scoring)), so it counts as not proven.
 
 ![Every hypothesis in every sample](figures/hypotheses.png)
 
@@ -313,6 +315,21 @@ of its 125 points in the research sample; without them its Sharpe ratio is 0.33.
 brought a third, and 0.53 is left without them. Was the history too short in the holdout? Only in part: markets with
 fewer than 20 years of history had -0.05 in the holdout and -0.15 in the research sample, those with more 0.04 and 0.72.
 
+**Price limits seen from the past alone.** The study recognises a day at the daily limit by moves that repeat to the
+tick in the half years before and after it. The exchanges had published their limits, but a later price should not
+decide about an earlier day. With the half year before the day alone (`price_limits.csv`):
+
+| | Holdout, as in the study | Holdout, past alone | From 2020, as in the study | From 2020, past alone |
+|---|---|---|---|---|
+| Labels changed | | 293 | | 7 |
+| H1, the calendar | -0.03, p = 0.544 | +0.04, p = 0.434 | 0.26, p = 0.300 | 0.29, p = 0.278 |
+| H2, score minus trend | -0.16, p = 0.788 | -0.11, p = 0.703 | -0.10, p = 0.577 | -0.08, p = 0.554 |
+| H3, score minus all agree | +0.16, p = 0.052 | +0.10, p = 0.145 | -0.45, p = 0.931 | -0.32, p = 0.897 |
+| H4, score minus votes | +0.10, p = 0.048 | +0.04, p = 0.176 | -0.08, p = 0.717 | -0.03, p = 0.623 |
+
+Both leads of the holdout shrink and none is proven. In the research sample they stay (H3 +0.25, H4 +0.15). A table of the
+historical limits of the exchanges would settle the labels; it is not in the files.
+
 **The best rule of one sample in another.**
 
 ![All rules in two samples](figures/rules.png)
@@ -352,7 +369,8 @@ about all of them, not as a recommendation.
   from the literature and from commodity-loss-fatigue. For the calendar published results are kinder than this one, see
   below.
 - **The research column flatters the calendar.** Its form was chosen in a pilot on the same years.
-- **Several tests at 5% each.** The main one was named in advance. The one pass, H4, would not survive a correction.
+- **Several tests at 5% each.** The main one was named in advance. The one pass, H4, would not survive a correction, nor
+  price limits that are recognised from the past alone.
 - **One source before 2001.** Its prices cannot be checked against a second one there.
 - **The second source is not the same book.** It has no carry and holds the front contract; its trend had a Sharpe ratio
   of 0.39 from 2001 to 2019 against 0.73.

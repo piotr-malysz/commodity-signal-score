@@ -1,5 +1,6 @@
 """Questions that were asked once the results were known: what one more vote is worth, decade by decade, the test years
-taken together, where the money of the calendar came from, and what the best rule of one sample was worth in another.
+taken together, where the money of the calendar came from, what the best rule of one sample was worth in another, and
+what the tests say when days at the price limit are recognised without later prices.
 
 They describe the results on all samples; no verdict uses them."""
 from itertools import pairwise
@@ -114,10 +115,24 @@ def rules(nets: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
         t.corr("spearman").rename_axis("sample").reset_index()
 
 
+def limits(around: dict[str, Case], past: dict[str, Case]) -> pd.DataFrame:
+    """The hypotheses that compare books, with price limits recognised from the half years around a day, as in the
+    study, and from the half year before it alone. ``labels_changed``: closes that are locked in only one version."""
+    rows = []
+    for label, cases in (("half years around the day", around), ("half year before the day", past)):
+        for sample, c in cases.items():
+            days = slice(c.p.first, None)
+            changed = int((np.isnan(c.p.r[days]) != np.isnan(around[sample].p.r[days])).sum())
+            rows += [{"limits_seen_from": label, "sample": sample, "labels_changed": changed, "hypothesis": h,
+                      "what": what, **study.compared(c.net, mine, others)} for h, what, mine, others in study.CLAIMS]
+    return pd.DataFrame(rows)
+
+
 def run(folder: Path = DATA) -> Path:
     for sample in SCORE_ONCE:
         guard.require_scored(sample)
     cases = {s: study.case(prices.by_contract(SAMPLES[s], folder)) for s in ORDER}
+    past = {s: study.case(prices.by_contract(SAMPLES[s], folder, past_only=True)) for s in ORDER}
     nets, seen = {s: c.net for s, c in cases.items()}, {s: after_votes(c) for s, c in cases.items()}
     every = pd.concat(nets.values())
     votes = [by_votes(t, nets[s].index).assign(sample=s) for s, t in seen.items()]
@@ -127,4 +142,5 @@ def run(folder: Path = DATA) -> Path:
     return study._write({"by_votes": pd.concat(votes)[["sample", "votes", "positions", "bp", "lo90", "hi90"]],
                          "by_years": by_years(every), "pooled": pooled(nets), "rules": each, "rank_correlation": ranks,
                          "by_memory": memory[["sample", *memory.columns[:-1]]], "by_halves": by_halves(nets),
-                         "stretches": stretches(every, len(nets["later"]))}, RESULTS / "after")
+                         "stretches": stretches(every, len(nets["later"])), "price_limits": limits(cases, past)},
+                        RESULTS / "after")

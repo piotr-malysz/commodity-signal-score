@@ -37,6 +37,19 @@ def test_a_limit_is_a_largest_move_that_comes_back_to_the_tick():
     assert not prices.limit_days(price, held).any()
 
 
+def test_limits_seen_from_the_past_do_not_change_when_later_prices_come_in():
+    rng = np.random.default_rng(0)
+    move = np.clip(rng.normal(0, 1.0, 400).round(2), -2.9, 2.9)
+    move[[150, 151, 190, 220, 260]] = [3.0, 3.0, -3.0, 3.0, 3.0]
+    price = pd.Series(300 + np.cumsum(move), pd.bdate_range("1990-01-01", periods=400))
+    held = pd.Series(1, price.index)
+    past = prices.limit_days(price, held, past_only=True)
+    assert list(np.flatnonzero(past)) == [220, 260]             # the fourth time is the first that can be recognised
+    assert list(np.flatnonzero(prices.limit_days(price, held))) == [150, 151, 190, 220, 260]
+    for end in (221, 261, 330):
+        assert past.iloc[:end].equals(prices.limit_days(price.iloc[:end], held.iloc[:end], past_only=True))
+
+
 def test_a_locked_day_is_paid_at_the_next_free_close():
     r = pd.Series([0.01, 0.03, 0.03, -0.02, 0.0])
     out = prices.skip_limits(r, pd.Series([False, True, True, False, False]))
